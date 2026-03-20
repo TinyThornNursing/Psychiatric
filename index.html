@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จำลองข้อสอบสภาการพยาบาลจิตเวช</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f1f5f9;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #e2e8f0;
+            }
+        }
+        
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .selected-choice {
+            background-color: #e0e7ff !important;
+            border-color: #6366f1 !important;
+            color: #3730a3 !important;
+        }
+        .selected-choice-mark {
+            background-color: #6366f1 !important;
+            border-color: #6366f1 !important;
+            color: white !important;
+        }
+
+        .correct {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #064e3b !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark { background-color: #10b981 !important; color: white !important; border-color: #10b981 !important; }
+        .wrong-mark { background-color: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+        
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #eef2ff;
+            margin: 0 auto 1.5rem;
+            background-color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .copyright-text {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Header -->
+        <div id="quiz-header" class="hidden bg-indigo-600 text-white px-6 py-4 shadow-md z-20 shrink-0">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-lg font-bold text-white">วิเคราะห์สภาฯ การพยาบาลจิตเวช</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="bg-indigo-500 text-[10px] px-2 py-0.5 rounded-full border border-indigo-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-indigo-700 px-3 py-1 rounded-full text-sm font-bold border border-indigo-500 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">0</span>
+                </div>
+            </div>
+            <div class="w-full bg-indigo-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-200 h-full transition-all duration-300" style="width: 2.5%"></div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50 flex flex-col" id="content-area">
+            
+            <!-- หน้าแรก (Start Screen) -->
+            <div id="start-screen" class="relative flex-1 flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="logo-container">
+                    <img id="main-logo" src="https://lh3.googleusercontent.com/pw/AP1GczOhXkW4oWwrsLnG0l496-ZmoL2P8kBT3KJ4xIbToTSMaA__Sz5x0L1x3mu0_ppAq74cXYnGlUO9KxYqKxh2YEstUaCZM1hoKHiUULQ6y2e7LvOQE1gyznDaU0Qptj5oSLdfbV7-FOWTpnbRUrpCeNrmMQ=w915-h915-s-no-gm?authuser=0" alt="Logo" class="w-full h-full object-cover" 
+                         onerror="this.src='https://cdn-icons-png.flaticon.com/512/3844/3844621.png';">
+                </div>
+
+                <h2 class="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-1">Psychiatric Nursing</h2>
+                <h1 class="text-2xl font-extrabold text-slate-800 mb-1 leading-tight tracking-tight">
+                    จำลองข้อสอบสภา<br>การพยาบาลจิตเวช
+                </h1>
+                <span class="text-indigo-500 text-lg font-bold mb-2">(ครอบคลุม Test Blueprint)</span>
+                
+                <p class="text-slate-600 font-medium mb-8 text-lg mt-2">
+                    <span class="block text-indigo-500 font-bold mb-1">(สุ่มโจทย์)</span>
+                    <span id="display-total-q">จำนวน 40 ข้อ</span>
+                </p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-100 flex items-center justify-center gap-3 group mb-12">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+
+                <div class="mt-auto pb-4 flex flex-col items-center gap-2">
+                    <div class="bg-indigo-50 px-6 py-2.5 rounded-full border border-indigo-100 shadow-sm">
+                        <span class="text-sm font-bold text-indigo-800 tracking-wide">การพยาบาลเม่นหนาม</span>
+                    </div>
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+
+            <!-- หน้าสรุปคะแนน (Result Screen) -->
+            <div id="result-screen" class="hidden fade-in py-6 flex-1 flex flex-col text-center">
+                <div class="text-center mb-8">
+                    <div class="w-40 h-40 mx-auto mb-4 drop-shadow-md">
+                        <img id="result-image" src="" alt="Result" class="w-full h-full object-contain">
+                    </div>
+                    <h2 id="result-title" class="text-2xl font-bold text-slate-800 tracking-tight text-center">ส่งข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light text-center mt-1">สรุปผลการประเมินของคุณ</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-8 text-center">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="block text-3xl font-bold text-indigo-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="block text-3xl font-bold text-blue-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">เวลาที่ใช้</span>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-indigo-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-indigo-700" id="result-percent">0%</span>
+                </div>
+                <div class="space-y-3 mb-10">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-indigo-600 text-indigo-600 font-bold rounded-xl hover:bg-indigo-50 transition-colors shadow-sm border-2">ตรวจสอบเฉลยละเอียด</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-all shadow-lg font-bold">กลับหน้าแรก</button>
+                </div>
+                <div class="mt-auto text-center pb-2">
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="question-view" class="hidden flex-1 flex flex-col">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-500"></div>
+                    <span class="text-indigo-600 font-bold text-xs block mb-2 uppercase tracking-widest tracking-tighter" id="question-mode-title">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <!-- Explanation Box (แสดงเฉพาะตอนทบทวนคำตอบ) -->
+                <div id="explanation-box" class="hidden fade-in mb-6">
+                    <div id="explanation-content" class="text-slate-700 text-[14px] leading-relaxed"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-600 font-medium flex items-center justify-center gap-2 shadow-sm transition-colors hover:bg-slate-50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ย้อนกลับ
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center gap-2 shadow-md transition-all hover:bg-indigo-700">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-4">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-xl text-sm text-slate-600 bg-white shadow-sm outline-none"></select>
+                </div>
+                
+                <div class="text-center pb-2">
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลข้อสอบวิชาการพยาบาลจิตเวช จำนวน 40 ข้อ (รวมจาก 1-20 และ 21-40)
+        var allQuestions = [
+            {
+                id: 1,
+                q: "พยาบาลจิตเวชชุมชนลงพื้นที่เยี่ยมบ้านพบผู้ป่วยชายอายุ 50 ปี ป่วยเป็นโรคเบาหวาน (Diabetes Mellitus) มา 5 ปี ช่วง 2 เดือนที่ผ่านมาผู้ป่วยหยุดยาเอง บ่นว่า \"รักษาไปก็ไม่หาย กินยาไปก็เป็นภาระลูกหลาน\" พยาบาลจึงใช้แบบคัดกรองโรคซึมเศร้า 2Q ประเมิน พบว่ามีผลบวก จึงประเมิน 9Q ต่อได้คะแนน 12 คะแนน พยาบาลจึงจัดโปรแกรมให้คำปรึกษาและประสานงานกับแพทย์เพื่อประเมินภาวะซึมเศร้า การกระทำของพยาบาลจัดอยู่ในระดับใดของการป้องกันตามแนวคิดจิตเวชชุมชน (Community Psychiatry) และเป็นการทำหน้าที่ใด?",
+                choices: [
+                    "Primary prevention (การป้องกันระดับปฐมภูมิ) / Case finding",
+                    "Secondary prevention (การป้องกันระดับทุติยภูมิ) / Early screening & Intervention",
+                    "Tertiary prevention (การป้องกันระดับตติยภูมิ) / Rehabilitation",
+                    "Primary prevention (การป้องกันระดับปฐมภูมิ) / Health promotion"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง เพราะการป้องกันระดับทุติยภูมิ (Secondary prevention) คือการค้นหาโรคในระยะเริ่มต้น (Early detection/screening) เช่น การใช้แบบประเมิน 2Q, 9Q และการให้การรักษาหรือช่วยเหลืออย่างทันท่วงที (Prompt treatment/Intervention) เพื่อลดความรุนแรงของโรค",
+                wrong_exp: "• ข้อ ก. และ ง. ผิด เพราะ Primary prevention คือการป้องกันก่อนเกิดโรค (เช่น การให้ความรู้เรื่องการจัดการความเครียดแก่คนปกติ)<br>• ข้อ ค. ผิด เพราะ Tertiary prevention คือการฟื้นฟูสมรรถภาพ (Rehabilitation) ในผู้ป่วยที่เป็นโรคจิตเวชเรื้อรังแล้ว เพื่อป้องกันการกลับมาเป็นซ้ำ (Relapse)",
+                trick: "Primary = ก่อนป่วย (สอน/ป้องกัน), Secondary = ป่วยใหม่ๆ (คัดกรอง/รักษาด่วน), Tertiary = ป่วยเรื้อรัง (ฟื้นฟู/กันกำเริบ)",
+                flip_trick: "หากโจทย์ถามถึงการพาผู้ป่วยจิตเภทที่อาการสงบแล้วไปฝึกอาชีพ ให้ตอบ Tertiary prevention ทันที!"
+            },
+            {
+                id: 2,
+                q: "ผู้ป่วยชายอายุ 45 ปี เข้ารับการบำบัดภาวะติดสุรา (Alcohol dependence) ภรรยาให้ประวัติว่าผู้ป่วยดื่มสุราหนักจนถูกไล่ออกจากงาน แต่ผู้ป่วยบอกกับพยาบาลด้วยสีหน้าเรียบเฉยว่า \"ผมไม่ได้ติดเหล้านะ ผมแค่ดื่มสังสรรค์เข้าสังคมตามปกติ ใครๆ เขาก็ดื่มกันทั้งนั้นแหละ งานที่ออกก็เพราะเจ้านายไม่ชอบหน้าผม\" ตามทฤษฎีของฟรอยด์ ผู้ป่วยรายนี้กำลังใช้กลไกป้องกันทางจิต (Defense mechanism) แบบใดเด่นชัดที่สุด และพยาบาลควรให้การพยาบาลอันดับแรก (First priority) อย่างไร?",
+                choices: [
+                    "Denial (การปฏิเสธความจริง) / เผชิญหน้ากับผู้ป่วยอย่างจริงจังเพื่อให้ยอมรับความจริง (Confrontation)",
+                    "Rationalization (การหาเหตุผลเข้าข้างตนเอง) / ยอมรับเหตุผลของผู้ป่วยเพื่อสร้างสัมพันธภาพ",
+                    "Denial (การปฏิเสธความจริง) และ Projection (การโยนความผิด) / สร้างสัมพันธภาพและสะท้อนความจริงอย่างนุ่มนวล (Present reality)",
+                    "Sublimation (การทดแทนในทางที่สังคมยอมรับ) / สนับสนุนให้ผู้ป่วยระบายความรู้สึก"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง ผู้ป่วยปฏิเสธว่าไม่ได้ติดเหล้า (Denial) และโยนความผิดไปที่เจ้านาย (Projection) การพยาบาลอันดับแรกคือต้องสร้าง Trust และค่อยๆ เผชิญหน้ากับความจริง (Present reality) อย่างประคับประคอง ไม่หักหาญน้ำใจในทันที",
+                wrong_exp: "• ข้อ ก. ผิด ตรงที่การใช้ Confrontation รุนแรงในระยะแรกที่ยังไม่มีสัมพันธภาพ จะทำให้ผู้ป่วยต่อต้านและหนีการรักษา<br>• ข้อ ข. ผิด เพราะผู้ป่วยใช้ Denial เป็นหลักมากกว่าแค่หาเหตุผล และพยาบาลไม่ควร \"ยอมรับ/เห็นด้วย\" กับความเชื่อที่ผิด<br>• ข้อ ง. ผิด Sublimation คือกลไกระดับสูงที่เป็นบวก เช่น โกรธแล้วไปชกมวย",
+                trick: "Denial = ปฏิเสธว่าไม่จริง (พบบ่อยสุดในคนติดสารเสพติด/เพิ่งรู้ว่าป่วยหนัก), Projection = โยนขี้ให้คนอื่น",
+                flip_trick: "ถ้าโจทย์บอกว่า \"ฉันกินเหล้าเพราะเครียดเรื่องงาน\" จะเป็น Rationalization (หาเหตุผลให้ตัวเองดูดี)"
+            },
+            {
+                id: 3,
+                q: "ผู้ป่วยหญิงอายุ 68 ปี เข้ารับการรักษาด้วยภาวะซึมเศร้า (Major Depressive Disorder) ผู้ป่วยนั่งร้องไห้ แยกตัว และบ่นกับพยาบาลว่า \"ชีวิตที่ผ่านมาของยายไม่มีอะไรดีเลย ลูกหลานก็ทิ้ง ยายมันคนไร้ค่า ไม่รู้จะมีชีวิตอยู่ไปทำไม\" ตามทฤษฎีพัฒนาการทางจิตสังคมของอีริกสัน (Erikson) ผู้ป่วยรายนี้ล้มเหลวในพัฒนาการขั้นใด และการพยาบาลที่เหมาะสมที่สุดคือข้อใด?",
+                choices: [
+                    "Generativity vs Stagnation / สนับสนุนให้ทำกิจกรรมกลุ่มร่วมกับวัยรุ่น",
+                    "Ego integrity vs Despair / ทำพฤติกรรมบำบัด (Behavioral modification) เพื่อปรับความคิด",
+                    "Ego integrity vs Despair / ใช้เทคนิคการทบทวนชีวิต (Life review therapy) เพื่อค้นหาคุณค่าในอดีต",
+                    "Identity vs Role confusion / ให้ผู้ป่วยค้นหาความถนัดของตนเองใหม่"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง วัยสูงอายุ (60 ปีขึ้นไป) อยู่ในขั้น ความมั่นคงทางจิตใจหรือความสิ้นหวัง (Ego integrity vs Despair) หากล้มเหลวจะรู้สึกชีวิตไร้ค่า สิ้นหวัง การพยาบาลที่ดีที่สุดคือการให้เล่าเรื่องราวในอดีต (Life review/Reminiscence therapy) เพื่อให้ผู้ป่วยมองเห็นความสำเร็จหรือความหมายของชีวิตที่ผ่านมา",
+                wrong_exp: "• ข้อ ก. ผิด เป็นขั้นของวัยผู้ใหญ่ตอนกลาง (40-60 ปี) ที่เน้นการสร้างสรรค์หรือการหยุดนิ่ง<br>• ข้อ ข. ผิด พฤติกรรมบำบัดไม่ได้แก้ปัญหาปมขัดแย้งเชิงพัฒนาการตามทฤษฎีอีริกสันโดยตรง<br>• ข้อ ง. ผิด เป็นขั้นของวัยรุ่น (12-20 ปี)",
+                trick: "วัยชรา (60+) = Integrity (ภูมิใจ) vs Despair (สิ้นหวัง) -> การพยาบาลคือ “ให้เล่าความหลัง (Life review)\"",
+                flip_trick: "หากโจทย์เปลี่ยนเป็นวัยกลางคน (อายุ 45 ปี) บ่นว่าทำงานมา 20 ปีไม่มีอะไรเป็นชิ้นเป็นอัน จะเป็นขั้น Generativity vs Stagnation (การดูแลคนรุ่นหลัง vs ความหมกมุ่นกับตนเอง)"
+            },
+            {
+                id: 4,
+                q: "ผู้ป่วยโรคจิตเภท (Schizophrenia) อาการทุเลาและมีกำหนดจำหน่าย (Discharge) กลับบ้านในอีก 3 วันข้างหน้า จู่ๆ วันนี้ผู้ป่วยมีอาการเดินงุ่นง่าน กระสับกระส่าย (Restless) ร้องขอให้พยาบาลอยู่ด้วยตลอดเวลา และบอกว่า \"ผมรู้สึกกลัว นอนไม่หลับเลย ผมยังไม่อยากกลับบ้าน\" ตามทฤษฎีของเพบพลาว (Peplau) พฤติกรรมนี้มักเกิดขึ้นในระยะใดของสัมพันธภาพ และพยาบาลควรจัดการอันดับแรก (First priority) อย่างไร?",
+                choices: [
+                    "ระยะดำเนินการ (Working phase) / ประเมินระดับความวิตกกังวลและให้ยาคลายเครียด",
+                    "ระยะยุติสัมพันธภาพ (Termination phase) / เปิดโอกาสให้ผู้ป่วยระบายความรู้สึกกลัวและประเมินความพร้อมในการกลับบ้าน",
+                    "ระยะเริ่มต้น (Orientation phase) / ทบทวนข้อตกลงและเป้าหมายการรักษาใหม่",
+                    "ระยะยุติสัมพันธภาพ (Termination phase) / แจ้งแพทย์เพื่อเลื่อนการจำหน่ายออกไปจนกว่าผู้ป่วยจะพร้อม"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง เมื่อใกล้กลับบ้าน ผู้ป่วยมักเกิดความวิตกกังวลจากการต้องแยกจากพยาบาลหรือสถานที่ปลอดภัย (Separation anxiety) ซึ่งเป็นเหตุการณ์ปกติในระยะ Termination phase สิ่งสำคัญอันดับแรกคือการรับฟัง (Active listening) และให้ระบายความรู้สึก (Explore feelings)",
+                wrong_exp: "• ข้อ ก. ผิด ไม่ใช่ Working phase อาการนี้สัมพันธ์กับการจะจำหน่าย<br>• ข้อ ค. ผิด ไม่ใช่ระยะเริ่มต้น<br>• ข้อ ง. ผิด การเลื่อน Discharge ทันทีโดยไม่ประเมินและช่วยเหลือทางจิตใจก่อน ถือเป็นการแก้ปัญหาที่ปลายเหตุและสนับสนุนความพึ่งพา (Dependency)",
+                trick: "อาการ \"งอแง/กังวล/ไม่อยากกลับ\" ใกล้วันกลับบ้าน = Termination phase -> การพยาบาลคือ “ให้ระบายความรู้สึก + ทบทวนความสำเร็จร่วมกัน\"",
+                flip_trick: "หากโจทย์ถามถึงระยะที่ผู้ป่วยเริ่มทดสอบพฤติกรรมพยาบาล (Testing behavior) ว่าจะไว้ใจได้ไหม คำตอบคือ ระยะเริ่มต้น (Orientation phase)"
+            },
+            {
+                id: 5,
+                q: "ญาตินำตัวผู้ป่วยชายอายุ 28 ปี มาที่ห้องฉุกเฉิน ผู้ป่วยถือไม้หน้าสามอาละวาด ตะโกนด่าทอผู้คน และขู่จะตีศีรษะคนในครอบครัว ผู้ป่วยให้ประวัติว่าตนเองคือเทพเจ้าและไม่มีวันป่วย จึงปฏิเสธการรักษาและพยายามจะพังประตูหนี ตาม พ.ร.บ. สุขภาพจิต พ.ศ. 2551 พยาบาลควรพิจารณาและดำเนินการตามข้อใดเป็นอันดับแรก?",
+                choices: [
+                    "ปล่อยให้ผู้ป่วยกลับบ้านได้เนื่องจากผู้ป่วยปฏิเสธการรักษา (มีสิทธิผู้ป่วย)",
+                    "รับไว้รักษาในโรงพยาบาล (Admit) ทันทีตามมาตรา 22 เนื่องจากผู้ป่วยมีภาวะอันตราย (Danger)",
+                    "ให้ญาติเซ็นยินยอมการรักษาแทน และใช้การผูกยึด (Physical restraint) ทันที",
+                    "แจ้งเจ้าหน้าที่ตำรวจให้จับกุมผู้ป่วยข้อหาพยายามทำร้ายร่างกาย"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง ตาม พ.ร.บ. สุขภาพจิต มาตรา 22 บุคคลที่มีความผิดปกติทางจิตและมี \"ภาวะอันตราย\" (คุกคาม/จะทำร้ายผู้อื่น) หรือ \"มีความจำเป็นต้องได้รับการบำบัดรักษา\" (แต่ขาดความสามารถในการตัดสินใจ) สามารถถูกบังคับรับไว้รักษาได้ (Involuntary admission) เพื่อความปลอดภัย",
+                wrong_exp: "• ข้อ ก. ผิด สิทธิการปฏิเสธการรักษาจะใช้ไม่ได้หากผู้ป่วยเข้าข่าย ม.22 (มีภาวะอันตราย)<br>• ข้อ ค. ผิด แม้ญาติเซ็นยินยอม แต่สิทธิในการรับไว้บังคับรักษาต้องอาศัย พ.ร.บ.สุขภาพจิตเป็นหลักเกณฑ์ และการผูกยึดทันทีโดยไม่ประเมินหรือจัดการสภาพแวดล้อมก่อนอาจไม่ใช่อันดับแรก<br>• ข้อ ง. ผิด ผู้ป่วยกระทำจากอาการทางจิต (Delusion) การส่งตำรวจไม่ใช่การดูแลทางการพยาบาลจิตเวช",
+                trick: "กฎหมายสุขภาพจิต ม.22 จำไว้ 2 เงื่อนไขบังคับแอดมิท = \"อันตรายต่อตนเอง/ผู้อื่น\" + \"ป่วยแต่ไม่ยอมรักษา/ดูแลตัวเองไม่ได้\"",
+                flip_trick: "หากโจทย์เป็นผู้ป่วยเดินแก้ผ้าตามถนน คุ้ยขยะกิน (ไม่ทำร้ายใคร) ก็สามารถบังคับรักษาได้ตาม ม.22 ขาดความสามารถในการดูแลตนเอง (Need for treatment)"
+            },
+            {
+                id: 6,
+                q: "พยาบาลวิชาชีพจบใหม่ดูแลผู้ป่วยชายที่มีบุคลิกภาพแบบต่อต้านสังคม (Antisocial Personality Disorder) ผู้ป่วยมักพูดจาเสียดสี ล่วงละเมิดสิทธิผู้อื่น และไม่เคารพกฎระเบียบ ซึ่งทำให้พยาบาลรู้สึกโกรธและหงุดหงิด (Frustrated) ทุกครั้งที่เข้าใกล้ เนื่องจากพฤติกรรมนี้คล้ายคลึงกับบิดาของพยาบาลในอดีต (Countertransference) การกระทำอันดับแรก (First action) ที่พยาบาลควรปฏิบัติเพื่อให้การใช้ตนเองเพื่อการบำบัด (Therapeutic use of self) มีประสิทธิภาพคือข้อใด?",
+                choices: [
+                    "ขอย้ายเวรหรือขอเปลี่ยนให้พยาบาลคนอื่นมาดูแลผู้ป่วยรายนี้แทนทันที",
+                    "สำรวจและตระหนักรู้ความรู้สึกของตนเอง (Self-awareness) และปรึกษาพยาบาลรุ่นพี่/หัวหน้าเวร",
+                    "เผชิญหน้ากับผู้ป่วยอย่างเด็ดขาดและบอกให้ผู้ป่วยทราบว่าพยาบาลรู้สึกโกรธ",
+                    "หลีกเลี่ยงการพูดคุยกับผู้ป่วย ให้การพยาบาลเฉพาะที่จำเป็นเพื่อป้องกันการปะทะอารมณ์"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง หัวใจสำคัญของการพยาบาลจิตเวชคือ Self-awareness เมื่อเกิดความรู้สึกทางลบ หรือ Countertransference (พยาบาลถ่ายโอนความรู้สึกในอดีตมาสู่ผู้ป่วย) พยาบาลต้องรู้ตัวและปรึกษาผู้เชี่ยวชาญ (Supervise) เพื่อจัดการความรู้สึกตนเองก่อน จึงจะให้การดูแลอย่างเป็นกลางได้",
+                wrong_exp: "• ข้อ ก. ผิด การหนีปัญหาไม่ใช่การแก้ปัญหาทางวิชาชีพในระยะยาว<br>• ข้อ ค. ผิด การใช้อารมณ์เผชิญหน้ากับผู้ป่วย Antisocial จะยิ่งกระตุ้นพฤติกรรมต่อต้าน<br>• ข้อ ง. ผิด เป็นพฤติกรรมละทิ้งผู้ป่วย ขัดต่อหลักจรรยาบรรณวิชาชีพ",
+                trick: "โกรธผู้ป่วย/กลัวผู้ป่วย/ชอบผู้ป่วย (Countertransference) -> อันดับแรก \"รู้เท่าทันอารมณ์ตัวเอง (Self-awareness)\" ก่อนลงมือทำอะไรเสมอ!",
+                flip_trick: "หากโจทย์เปลี่ยนเป็น \"พยาบาลรู้สึกสงสารผู้ป่วยมาก จนยอมให้ยืมเงินหรือให้เบอร์ส่วนตัว (Over-involvement)\" อาการนี้ก็ยังคงเป็น Countertransference แต่มาในรูปแบบความผูกพันเกินขอบเขต คำตอบอันดับแรกก็ยังคงต้องเป็น \"สำรวจความรู้สึกตนเอง (Self-awareness) และปรึกษาหัวหน้าเวร/พี่เลี้ยง (Supervise)\" เสมอ"
+            },
+            {
+                id: 7,
+                q: "ในระยะดำเนินการ (Working phase) ของการสร้างสัมพันธภาพเพื่อการบำบัด ผู้ป่วยวัยรุ่นที่มีภาวะซึมเศร้า (Depression) รู้สึกไว้วางใจพยาบาลมาก ผู้ป่วยจึงนำสร้อยข้อมือทองคำมามอบให้พยาบาลในวันเกิดของพยาบาล และกล่าวว่า \"หนูให้พี่พยาบาลนะคะ พี่เป็นเหมือนพี่สาวแท้ๆ ของหนูเลย ขอเบอร์ไลน์ส่วนตัวไว้คุยกันหลังหนูกลับบ้านได้ไหมคะ\" การตอบสนองที่เหมาะสมและรักษาขอบเขตวิชาชีพ (Professional boundary) ได้ดีที่สุดคือข้อใด?",
+                choices: [
+                    "รับสร้อยข้อมือไว้เพื่อรักษาน้ำใจผู้ป่วย แต่ปฏิเสธการให้เบอร์ไลน์ส่วนตัว",
+                    "ปฏิเสธทั้งสองอย่างอย่างนุ่มนวล พร้อมอธิบายถึงกฎของโรงพยาบาลและขอบเขตบทบาทของพยาบาล",
+                    "ปฏิเสธการรับของขวัญ แต่ให้เบอร์ไลน์ของหอผู้ป่วยแทน เพื่อแสดงความห่วงใย",
+                    "รับของขวัญและให้เบอร์ไลน์ส่วนตัว เพื่อเสริมสร้างความไว้วางใจให้ลึกซึ้งยิ่งขึ้น"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง การรับของขวัญมีค่าและการให้ช่องทางติดต่อส่วนตัว เป็นการละเมิดขอบเขตวิชาชีพ (Crossing boundaries) พยาบาลต้องปฏิเสธอย่างนุ่มนวล (Firm but gentle) และชี้แจงบทบาทวิชาชีพ (Therapeutic relationship ไม่ใช่ Social relationship)",
+                wrong_exp: "• ข้อ ก. และ ง. ผิด การรับของขวัญที่มีมูลค่า (ทองคำ) ไม่เหมาะสมทุกกรณี<br>• ข้อ ค. ผิด การให้เบอร์หอผู้ป่วยดูเป็นทางเลือกที่ยอมรับได้ แต่ในเชิงทฤษฎี ข้อ ข. ตรงประเด็นเรื่องการ Set boundary มากที่สุด",
+                trick: "ผู้ป่วยให้ของแพง/ขอเบอร์ส่วนตัว/ชวนไปเที่ยว = ปฏิเสธนุ่มนวล + ทบทวนบทบาทวิชาชีพทันที (Set limit/Boundary)",
+                flip_trick: "หากของขวัญนั้นเป็นสิ่งที่ผู้ป่วยทำเอง (เช่น รูปวาด) และไม่มีมูลค่าทางทรัพย์สินมาก ในบางบริบทอาจพิจารณารับไว้เป็นของส่วนรวมในตึกได้ แต่ถ้าเป็นของมีค่าต้อง \"ปฏิเสธ\" เสมอ"
+            },
+            {
+                id: 8,
+                q: "ผู้ป่วยหญิงอายุ 22 ปี พยายามทำร้ายตนเอง (Attempted suicide) ร้องไห้สะอึกสะอื้นและพูดกับพยาบาลว่า \"ฉันมันแย่ ทำอะไรก็ไม่เคยสำเร็จ เป็นภาระของครอบครัว ไม่มีใครต้องการฉันหรอก ฉันอยากตายให้พ้นๆ ไป\" ข้อใดคือการใช้เทคนิคการสื่อสารเพื่อการบำบัด (Therapeutic communication) ที่เหมาะสมที่สุดในสถานการณ์นี้?",
+                choices: [
+                    "(Giving advice) \"คุณอย่าคิดมากเลยค่ะ คุณยังอายุน้อย ยังมีโอกาสเริ่มต้นใหม่ได้อีกเยอะ\"",
+                    "(Changing the subject) \"วันนี้ญาติซื้อขนมอะไรมาฝากบ้างคะ ทานข้าวหรือยังจะได้มีแรง\"",
+                    "(Reflecting feelings) \"คุณรู้สึกว่าตัวเองไม่มีคุณค่าและเป็นภาระของครอบครัว จึงทำให้รู้สึกอยากตายใช่ไหมคะ\"",
+                    "(False reassurance) \"ใจเย็นๆ นะคะ ไม่ต้องร้องไห้ เดี๋ยวทุกอย่างก็ดีขึ้นเองค่ะ\""
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง เทคนิคการสะท้อนความรู้สึก (Reflecting feelings) เป็นการรับรู้และสะท้อนสิ่งที่ซ่อนอยู่ในคำพูดของผู้ป่วย เพื่อให้ผู้ป่วยรู้ว่าพยาบาลเข้าใจอารมณ์ของเขาอย่างแท้จริง เป็นการเปิดใจให้สื่อสารต่อ (Empathy)",
+                wrong_exp: "• ข้อ ก. ผิด Giving advice (การให้คำแนะนำ) เป็นเทคนิคที่ไม่เป็นผลดีในการพยาบาลจิตเวช (Non-therapeutic) ทำให้ผู้ป่วยรู้สึกถูกตัดสิน<br>• ข้อ ข. ผิด Changing the subject (การเปลี่ยนเรื่อง) แสดงถึงการหลีกเลี่ยงไม่รับฟังความเจ็บปวดของผู้ป่วย<br>• ข้อ ง. ผิด False reassurance (การให้ความมั่นใจลมๆแล้งๆ) ทำให้ผู้ป่วยรู้สึกว่าพยาบาลไม่เข้าใจความรุนแรงของปัญหา",
+                trick: "ข้อสอบการสื่อสารจิตเวช \"ห้ามแนะนำ (Advice) ห้ามสอน ห้ามค้ำประกัน (เดี๋ยวก็ดีขึ้น) ห้ามเปลี่ยนเรื่อง” คำตอบที่ถูกมักจะขึ้นต้นด้วย \"คุณรู้สึก...\" (Reflect) หรือ \"เล่าให้ฟังต่อได้ไหม\" (Explore)",
+                flip_trick: "หากโจทย์มาแนวผู้ป่วยถามตรงๆ ว่า \"ถ้าเป็นพยาบาล พยาบาลจะหย่ากับสามีที่ติดเหล้าไหม?\" พยาบาลห้ามเผลอตอบให้คำแนะนำ (Giving advice) เด็ดขาด! ให้พลิกไปใช้เทคนิคสะท้อนความคิด (Reflecting) ทันที เช่น \"คุณกำลังลังเลใจเรื่องการหย่าใช่ไหมคะ เล่าข้อดีข้อเสียที่คุณคิดไว้ให้ฟังหน่อยได้ไหม\""
+            },
+            {
+                id: 9,
+                q: "ในการตรวจสภาพจิต (Mental Status Examination: MSE) ผู้ป่วยโรคจิตเภท (Schizophrenia) มีท่าทีกระสับกระส่าย เอามือปิดหูสองข้างและตะโกนว่า \"หยุดพูดเดี๋ยวนี้! ฉันไม่ทำตามที่พวกแกสั่งหรอก!\" จากนั้นหันมาบอกพยาบาลว่า \"พวกมนุษย์ต่างดาวฝังเครื่องส่งสัญญาณไว้ในสมองผม และมันกำลังสั่งให้ผมไปกระโดดตึก\" จากสถานการณ์นี้ พยาบาลควรบันทึกความผิดปกติในหัวข้อการรับรู้ (Perception) และความคิด (Thought content) ใน MSE ตามข้อใดให้ถูกต้องที่สุด?",
+                choices: [
+                    "Auditory hallucination (หูแว่ว) และ Persecutory delusion (หลงผิดว่าถูกปองร้าย)",
+                    "Auditory hallucination (หูแว่ว) และ Delusion of control (หลงผิดว่าถูกควบคุม)",
+                    "Visual hallucination (เห็นภาพหลอน) และ Somatic delusion (หลงผิดเกี่ยวกับร่างกาย)",
+                    "Illusion (แปลภาพผิด) และ Grandiose delusion (หลงผิดว่าตนสำคัญ/ยิ่งใหญ่)"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง อาการเอามือปิดหูและได้ยินเสียงคนสั่งให้ทำสิ่งต่างๆ เป็นความผิดปกติของการรับรู้คือ หูแว่ว (Auditory hallucination - Command type) ส่วนการเชื่อว่ามีมนุษย์ต่างดาวฝังชิปและ \"บังคับ/สั่งการ\" ให้ทำสิ่งต่างๆ เป็นความผิดปกติของเนื้อหาความคิดคือ หลงผิดว่าถูกควบคุม (Delusion of control/Passivity)",
+                wrong_exp: "• ข้อ ก. ผิด แม้จะมีหูแว่ว แต่เนื้อหาไม่ใช่ถูกปองร้าย (Persecutory) ชัดเจนเท่ากับการถูกควบคุมบังคับให้ทำ<br>• ข้อ ค. ผิด ไม่มีการเห็นภาพหลอน และ Somatic delusion คือเชื่อว่าร่างกายผิดปกติ<br>• ข้อ ง. ผิด Illusion คือมีสิ่งเร้าจริงแต่แปลผลผิด (เช่น เห็นเชือกเป็นงู)",
+                trick: "เอามือปิดหู พูดคนเดียว = Auditory hallucination (หูแว่ว) / เชื่อว่าถูกอำนาจภายนอกสั่งการบังคับร่างกาย/ความคิด = Delusion of control",
+                flip_trick: "ถ้าโจทย์บอกว่า \"มีคนส่งสายลับตามสะกดรอยและจะมาวางยาพิษฆ่าฉัน\" อันนี้ตอบ Persecutory delusion (หลงผิดว่าถูกปองร้าย) แน่นอน!"
+            },
+            {
+                id: 10,
+                q: "พยาบาลประเมินผู้ป่วยชายอายุ 20 ปี ที่เพิ่งสูญเสียแฟนสาวจากอุบัติเหตุ (Loss & Grief) ผู้ป่วยเก็บตัว ไม่ทานอาหาร ร้องไห้ตลอดเวลา พยาบาลใช้เครื่องมือคัดกรองโรคซึมเศร้า (9Q) ประเมินได้คะแนน 16 คะแนน และประเมินความเสี่ยงต่อการฆ่าตัวตาย (8Q) ได้คะแนน 18 คะแนน จากการแปลผลคะแนน (Score interpretation) ผู้ป่วยอยู่ในเกณฑ์ใด และการพยาบาลที่สำคัญที่สุดอันดับแรก (Top priority) คือข้อใด?",
+                choices: [
+                    "ซึมเศร้าปานกลาง (Moderate) / เสี่ยงฆ่าตัวตายระดับปานกลาง -> ให้คำปรึกษาและนัดติดตามผล 1 สัปดาห์",
+                    "ซึมเศร้ารุนแรง (Severe) / เสี่ยงฆ่าตัวตายระดับรุนแรง -> ประสานจิตแพทย์เพื่อใช้ไฟฟ้าช็อต (ECT) ทันที",
+                    "ซึมเศร้าปานกลาง (Moderate) / เสี่ยงฆ่าตัวตายระดับรุนแรง (Severe risk) -> จัดให้อยู่ในสายตาตลอดเวลา 24 ชั่วโมง (1:1 Close observation / Suicide precaution)",
+                    "ซึมเศร้ารุนแรง (Severe) / เสี่ยงฆ่าตัวตายระดับน้อย -> กระตุ้นให้เข้าร่วมกิจกรรมกลุ่มบำบัดเพื่อลดการแยกตัว"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง - การแปลผล 9Q (ซึมเศร้า): <7 ปกติ, 7-12 เล็กน้อย, 13-18 ปานกลาง, >=19 รุนแรง (ได้ 16 = ปานกลาง). การแปลผล 8Q (ฆ่าตัวตาย): 1-8 เล็กน้อย, 9-16 ปานกลาง, >=17 รุนแรง (ได้ 18 = รุนแรง). การพยาบาลอันดับแรก: ผู้ป่วยมีระดับเสี่ยงฆ่าตัวตายรุนแรง (Severe risk) กฎเหล็กคือ \"ความปลอดภัย (Safety)\" ต้องมาก่อนเสมอ จึงต้องทำ Suicide precaution คือเฝ้าระวัง 1:1 แบบไม่คลาดสายตา",
+                wrong_exp: "• ข้อ ก. แปลผล 8Q ผิด (18 คือรุนแรง ไม่ใช่ปานกลาง) และประมาทเกินไป<br>• ข้อ ข. แปลผล 9Q ผิด และพยาบาลสั่ง ECT เองไม่ได้<br>• ข้อ ง. แปลผลผิดทั้งสองตัว",
+                trick: "9Q (เศร้า): 7(น้อย) - 13(กลาง) - 19(รุนแรง) [จำตัวเลขคี่ 7, 13, 19] / 8Q (ตาย): 1(น้อย) - 9(กลาง) - 17(รุนแรง) [บวกทีละ 8 -> 1, 9, 17]. ทริคพยาบาล: คำว่า \"เสี่ยงฆ่าตัวตายรุนแรง\" ต้องตอบ \"อยู่เป็นเพื่อนตลอดเวลา / One-to-one observation\" ทันที!",
+                flip_trick: "หากโจทย์ให้คะแนน 8Q มาที่ \"9-16 คะแนน\" ซึ่งแปลผลเป็น \"เสี่ยงระดับปานกลาง\" การพยาบาลจะไม่ใช่การเฝ้า 1:1 (Severe) แต่คำตอบจะลดระดับมาเป็น \"การทำข้อตกลงไม่ทำร้ายตนเอง (No-suicide contract) และดูแลให้อยู่ในสายตาขณะทำกิจกรรม (Close observation)\" แทน"
+            },
+            {
+                id: 11,
+                q: "ผู้ป่วยชายอายุ 25 ปี ได้รับการวินิจฉัยเป็นโรคจิตเภท (Schizophrenia) แพทย์แผนปัจจุบันให้ยา Haloperidol 5 mg/day วันนี้ผู้ป่วยมีอาการตาเหลือกค้าง (Oculogyric crisis) คอเอียงเกร็ง (Torticollis) และมีน้ำลายไหล พยาบาลประเมินพบสัญญาณชีพปกติ ข้อใดคือการพยาบาลที่เหมาะสมที่สุดเป็นอันดับแรก?",
+                choices: [
+                    "หยุดให้ยา Haloperidol ทันที และรายงานแพทย์เพื่อพิจารณาให้ยา Diazepam (Antianxiety drugs)",
+                    "จัดให้นอนพักในห้องแยก (Seclusion) เพื่อลดสิ่งเร้า และประเมินอาการทุก 15 นาที",
+                    "รายงานแพทย์และเตรียมฉีดยาแก้แพ้หรือยาต้านพาร์กินสัน (Antiparkinson drugs) ตามแผนการรักษา PRN",
+                    "อธิบายให้ผู้ป่วยเข้าใจว่าเป็นอาการข้างเคียงที่ไม่อันตราย และกระตุ้นให้ดื่มน้ำมากๆ"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง อาการตาเหลือกค้างและคอเกร็ง เป็นอาการของ Acute Dystonia (ภาวะกล้ามเนื้อหดเกร็งเฉียบพลัน) ซึ่งเป็นผลข้างเคียงกลุ่ม EPS จากยาต้านโรคจิตกลุ่มดั้งเดิม (Typical antipsychotics) เช่น Haloperidol การรักษาอันดับแรกคือการให้ยาต้านพาร์กินสัน (เช่น Benztropine, Trihexyphenidyl) หรือยาแก้แพ้ (Diphenhydramine) แบบฉีดเข้ากล้ามเนื้อ (IM) หรือหลอดเลือดดำ (IV) เพื่อคลายเกร็งทันที",
+                wrong_exp: "• ข้อ ก. ผิด ไม่ควรหยุดยาเองโดยพลการ และ Diazepam ไม่ใช่ยารักษาตรงจุดสำหรับ Dystonia<br>• ข้อ ข. ผิด การแยกห้องไม่ช่วยลดการหดเกร็งของกล้ามเนื้อ<br>• ข้อ ง. ผิด เป็นภาวะที่สร้างความทรมานและอาจอันตรายหากเกร็งที่กล่องเสียง (Laryngeal spasm) จึงต้องรีบรักษา ไม่ใช่แค่ให้อดทน",
+                trick: "EPS: 1. Dystonia (เกร็ง) -> ฉีด Cogentin/Artane/Benadryl. 2. Akathisia (กระสับกระส่าย เดินย่ำเท้า) -> ลดโด้สยา/ให้ Propranolol. 3. Pseudoparkinsonism (สั่น สับ ซอย) -> ให้ Antiparkinson. 4. Tardive dyskinesia (เคี้ยวปาก แลบลิ้น) -> เกิดช้าสุด รักษายากสุด เปลี่ยนยา",
+                flip_trick: "หากโจทย์เปลี่ยนอาการจากกล้ามเนื้อเกร็ง เป็น \"ผู้ป่วยผุดลุกผุดนั่ง เดินย่ำเท้าไปมา นิ่งไม่ได้เลย\" (ภาวะ Akathisia) ห้ามตอบว่าให้ยาแก้แพ้ฉีดเข้าเส้นเลือด แต่ต้องตอบว่า \"รายงานแพทย์เพื่อพิจารณาลดขนาดยา หรือให้ยากลุ่ม Beta-blocker เช่น Propranolol\" แทน"
+            },
+            {
+                id: 12,
+                q: "ผู้ป่วยหญิงอายุ 30 ปี วินิจฉัย Bipolar Disorder รับประทานยา Lithium carbonate (300 mg) ครั้งละ 2 แคปซูล เช้าและก่อนนอน (รวม 1,200 mg/day) วันนี้ผู้ป่วยมาตรวจตามนัด มีอาการคลื่นไส้ อาเจียนรุนแรง มือสั่นอย่างเห็นได้ชัด (Coarse tremors) เดินเซ (Ataxia) และสับสน ผลการตรวจระดับลิเทียมในเลือด (Serum Lithium level) ได้ 2.1 mEq/L ข้อใดคือการประเมินและการพยาบาลที่ถูกต้องที่สุด?",
+                choices: [
+                    "ระดับยาปกติ (Therapeutic level) -> ให้ยาตามแผนการรักษาเดิมและให้ยาแก้อาเจียน",
+                    "ภาวะเป็นพิษเล็กน้อย (Mild toxicity) -> ลดขนาดยาเหลือ 600 mg/day และสังเกตอาการ",
+                    "ภาวะเป็นพิษรุนแรง (Severe toxicity) -> งดยาทันที รายงานแพทย์ด่วนเพื่อพิจารณาให้สารน้ำทางหลอดเลือดดำหรือทำ Hemodialysis",
+                    "ภาวะเป็นพิษปานกลาง (Moderate toxicity) -> งดยามื้อเช้า เจาะเลือดซ้ำ และกระตุ้นให้ดื่มน้ำ"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง ระดับ Lithium ปกติ (Therapeutic level) คือ 0.6 - 1.2 mEq/L. ระดับ 1.5 - 2.0 mEq/L คือพิษปานกลาง (คลื่นไส้ ท้องเสีย มือสั่น). ระดับ > 2.0 mEq/L คือ พิษรุนแรง (Severe toxicity) อาการคือ เดินเซ (Ataxia), ชัก, สับสน, โคม่า การพยาบาล: ต้อง งดยา (Hold dose) ทันที รายงานแพทย์ และเตรียมให้ IV fluid เพื่อเร่งการขับออก หรือฟอกเลือด (Hemodialysis)",
+                wrong_exp: "• ข้อ ก, ข, ง ผิดทั้งหมด เพราะการแปลผลระดับยาผิดพลาด และการจัดการไม่สอดคล้องกับความรุนแรง",
+                trick: "ระดับ Lithium: \"เกิน 1.5 เริ่มเป็นพิษ (หยุดยา), เกิน 2.0 วิกฤต (ล้างไต), เกิน 2.5 ชัก/ตาย\"",
+                flip_trick: "หากโจทย์ถามคำแนะนำก่อนกลับบ้านสำหรับผู้ป่วยที่ได้ Lithium ต้องเน้นย้ำว่า \"ห้ามงดกินเค็ม (Sodium) อย่างเด็ดขาด\" เพราะถ้าร่างกายขาดโซเดียม ไตจะดูดกลับ Lithium แทน ทำให้เกิดภาวะเป็นพิษได้ง่ายขึ้น!"
+            },
+            {
+                id: 13,
+                q: "ผู้ป่วยโรคซึมเศร้ารุนแรงที่มีความเสี่ยงต่อการฆ่าตัวตายสูง ได้รับการรักษาด้วยไฟฟ้า (Electroconvulsive Therapy: ECT) ทันทีที่ผู้ป่วยฟื้นจากการทำ ECT และกลับมาที่หอผู้ป่วย ผู้ป่วยมีท่าทีสับสน ถามซ้ำๆ ว่า \"ฉันอยู่ที่ไหน ทำไมปวดหัวจัง\" การพยาบาลข้อใดสำคัญที่สุดเป็นอันดับแรกในระยะฟื้นฟูนี้?",
+                choices: [
+                    "จัดให้นอนหงายราบ (Supine position) และห้ามผู้ป่วยลุกจากเตียง 24 ชั่วโมง",
+                    "ประเมินความจำระยะสั้น (Short-term memory) อย่างละเอียดทันที",
+                    "จัดให้อยู่ในสิ่งแวดล้อมที่เงียบสงบ อธิบายซ้ำๆ อย่างนุ่มนวลว่าผู้ป่วยอยู่ที่ไหนและเพิ่งได้รับการรักษา (Reorientation)",
+                    "รายงานแพทย์เพื่อให้ยาแก้ปวดระดับรุนแรง (Opioids) เพื่อบรรเทาอาการปวดศีรษะ"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง ผลข้างเคียงที่พบบ่อยที่สุดหลังทำ ECT คือ ความสับสน (Confusion) และ สูญเสียความจำระยะสั้นชั่วคราว (Retrograde amnesia) การพยาบาลที่สำคัญคือการจัดสิ่งแวดล้อมให้ปลอดภัย และทำ Reorientation (บอกวัน เวลา สถานที่) ซ้ำๆ เพื่อลดความกังวล",
+                wrong_exp: "• ข้อ ก. ผิด ท่านอนที่ถูกต้องหลัง ECT คือ ท่านอนตะแคง (Side-lying position) เพื่อป้องกันการสำลัก (Aspiration) หากมีอาเจียน<br>• ข้อ ข. ผิด ไม่ควรซักไซ้ประเมินความจำทันทีที่ผู้ป่วยกำลังสับสน เพราะจะยิ่งเพิ่มความวิตกกังวล<br>• ข้อ ง. ผิด อาการปวดศีรษะและปวดกล้ามเนื้อหลังทำ ECT เป็นเรื่องปกติ สามารถให้ยาแก้ปวดธรรมดา (Paracetamol) ได้ ไม่จำเป็นต้องใช้ Opioids",
+                trick: "ECT (ช็อกไฟฟ้า) - ก่อนทำ: NPO 6-8 ชม., ถอดฟันปลอม, ให้ฉี่ให้เรียบร้อย. หลังทำ: นอนตะแคง (กันสำลัก), Reorient (บอกว่าอยู่ที่ไหน เพราะคนไข้จะสับสนชั่วคราว)",
+                flip_trick: "หากโจทย์เปลี่ยนไปถามถึงการพยาบาล \"ก่อน\" ทำ ECT อันดับแรกสุดและสำคัญที่สุดในเชิงกฎหมายคือ \"ต้องตรวจสอบใบยินยอม (Consent form) ที่ญาติหรือผู้ป่วยเซ็นแล้ว\" หากไม่มี ห้ามส่งทำเด็ดขาด! ส่วนข้อห้ามทำ (Contraindication) ขั้นเด็ดขาดที่ชอบออกสอบคือ ผู้ป่วยที่มีภาวะความดันในกะโหลกศีรษะสูง (IICP) หรือมีเนื้องอกในสมอง"
+            },
+            {
+                id: 14,
+                q: "ผู้ป่วยหญิงอายุ 18 ปี เป็นโรคย้ำคิดย้ำทำ (Obsessive Compulsive Disorder: OCD) มีพฤติกรรมล้างมือซ้ำๆ ทุก 10 นาทีจนผิวหนังถลอก พยาบาลวางแผนร่วมกับทีมเพื่อใช้การปรับพฤติกรรม (Behavioral modification) โดยให้ผู้ป่วยค่อยๆ เผชิญกับสิ่งที่ทำให้กังวล (เช่น จับลูกบิดประตู) แล้วหน่วงเวลาไม่ให้ไปล้างมือทันที โดยเริ่มจากทนให้ได้ 5 นาที แล้วเพิ่มเป็น 10 นาที เทคนิคนี้เรียกว่าอะไร และพยาบาลควรมีท่าทีอย่างไรขณะผู้ป่วยกำลังเกิดความวิตกกังวลจากการไม่ได้ล้างมือ?",
+                choices: [
+                    "Systematic desensitization / ปล่อยให้ผู้ป่วยอยู่คนเดียวเพื่อฝึกความอดทน",
+                    "Response prevention / อยู่เป็นเพื่อนผู้ป่วย พูดคุยเบี่ยงเบนความสนใจเพื่อลดความวิตกกังวล",
+                    "Token economy / ให้รางวัลเมื่อผู้ป่วยทนได้ 5 นาที",
+                    "Flooding / บังคับให้ผู้ป่วยเอามือคลุกฝุ่นและห้ามล้างมือตลอดวัน"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง เทคนิคนี้เรียกว่า Exposure and Response Prevention (ERP) คือการให้เผชิญสิ่งกระตุ้น (Exposure) และป้องกันไม่ให้ทำพฤติกรรมซ้ำๆ (Response prevention) ในขณะที่หน่วงเวลา ผู้ป่วยจะกังวลมาก (Anxiety peak) พยาบาลต้องอยู่เป็นเพื่อน (Support) และใช้กิจกรรมเบี่ยงเบน (Distraction)",
+                wrong_exp: "• ข้อ ก. ผิด Systematic desensitization ใช้รักษา Phobia (โรคกลัวเฉพาะอย่าง)<br>• ข้อ ค. ผิด Token economy (การให้ดาว/เบี้ยอรรถกร) มักใช้กับเด็ก หรือผู้ป่วยจิตเภทเพื่อกระตุ้นพฤติกรรมทางบวก<br>• ข้อ ง. ผิด Flooding คือการโยนเข้าไปเจอสิ่งที่กลัวขั้นสุดทันที (รุนแรงไปสำหรับกรณีนี้และผิดหลักการหน่วงเวลา)",
+                trick: "พฤติกรรมบำบัด: ย้ำคิดย้ำทำ (OCD) -> ใช้เทคนิค \"หน่วงเวลาไม่ให้ทำ\" (Response prevention). โรคกลัว (Phobia) -> ใช้เทคนิค \"ค่อยๆ เจอของที่กลัวทีละนิด\" (Systematic desensitization)",
+                flip_trick: "หากโจทย์ไม่ได้ถามเรื่อง OCD (ย้ำคิดย้ำทำ) แต่เปลี่ยนเป็นผู้ป่วยเป็น \"โรคกลัวความสูง/กลัวที่แคบ (Phobia)\" จะไม่ใช้เทคนิคหน่วงเวลา (Response prevention) แต่คำตอบจะเป็นเทคนิค \"Systematic desensitization (การค่อยๆ ให้เผชิญสิ่งที่กลัวทีละนิดจากน้อยไปมาก ร่วมกับการฝึกคลายกล้ามเนื้อ)\""
+            },
+            {
+                id: 15,
+                q: "รับใหม่ผู้ป่วยชายอายุ 35 ปี มีอาการของโรคอารมณ์สองขั้ว ระยะพลุ่งพล่าน (Bipolar Disorder, Manic episode) ผู้ป่วยแต่งกายสีสันฉูดฉาด พูดจาเสียงดังตลอดเวลา เดินไปมารอบหอผู้ป่วย และเข้าไปแทรกแซงการสนทนาของผู้ป่วยรายอื่นจนเกือบเกิดการทะเลาะวิวาท การจัดสิ่งแวดล้อมเพื่อการบำบัด (Milieu therapy) ข้อใดเหมาะสมที่สุดสำหรับผู้ป่วยรายนี้?",
+                choices: [
+                    "จัดให้อยู่ในห้องรวมที่มีกิจกรรมให้ทำตลอดเวลา เพื่อระบายพลังงาน (Energy release)",
+                    "จัดให้อยู่ในห้องแยกที่เงียบสงบ แสงไฟสลัว และอยู่ห่างจากเคาน์เตอร์พยาบาลเพื่อลดการกระตุ้น",
+                    "จัดให้อยู่ในห้องเดี่ยวหรือห้องที่สงบ มีสิ่งเร้าน้อย แต่ต้องอยู่ในบริเวณที่พยาบาลมองเห็นและสังเกตอาการได้ง่าย",
+                    "จัดให้อยู่ร่วมกับผู้ป่วยโรคซึมเศร้า (Depression) เพื่อให้ผู้ป่วย Manic ช่วยกระตุ้นให้ผู้ป่วยซึมเศร้าร่าเริงขึ้น"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง หลักการดูแลผู้ป่วย Manic คือ \"ลดสิ่งเร้า (Low stimuli) และ ป้องกันอันตราย (Safety)\" การให้อยู่ในห้องสงบจะช่วยลดอาการวุ่นวาย แต่ต้องอยู่ในสายตาพยาบาลเสมอ (Observe easily) เพราะผู้ป่วยอาจมีพฤติกรรมหุนหันพลันแล่นหรือทำลายข้าวของได้",
+                wrong_exp: "• ข้อ ก. ผิด ผู้ป่วย Manic ห้ามอยู่ในที่ที่มีสิ่งเร้า/สีสัน/คนเยอะๆ เพราะจะยิ่งกระตุ้น (Overstimulation) ให้วุ่นวายหนักกว่าเดิม<br>• ข้อ ข. ผิด ห่างจากเคาน์เตอร์พยาบาลถือว่าไม่ปลอดภัย (Poor observation)<br>• ข้อ ง. ผิด ห้ามเด็ดขาด! ผู้ป่วย Manic จะไปคุกคามหรือกวนผู้ป่วยซึมเศร้าจนอาจเกิดอันตรายได้",
+                trick: "Milieu therapy ของ Manic: \"ลดแสง ลดเสียง ลดสี ลดคนรอบข้าง (Low stimuli) แต่ห้ามคลาดสายตา!\"",
+                flip_trick: "หากโจทย์ถามเรื่อง \"การจัดอาหาร\" ให้ผู้ป่วย Manic ที่เดินพล่านไปมาตลอดเวลา (Hyperactive) จะไม่จัดอาหารให้นั่งกินบนโต๊ะร่วมกับผู้อื่นแบบปกติ แต่ต้องตอบว่าให้จัด \"Finger food (อาหารหยิบจับกินง่าย พกพาง่าย ให้พลังงานสูง เช่น แซนด์วิช นมกล่อง ไก่ทอด)\" เพื่อให้ผู้ป่วยสามารถเดินไปกินไปได้โดยไม่ขาดสารอาหาร"
+            },
+            {
+                id: 16,
+                q: "ผู้ป่วยชายมีอาการหูแว่วสั่งให้ทำร้ายผู้อื่น อาละวาดทำลายข้าวของ ทีมพยาบาลและเจ้าหน้าที่จึงตัดสินใจจำกัดพฤติกรรมโดยใช้การผูกยึด (Physical restraint) 4 จุด (แขนและขา) บนเตียง ข้อใดคือมาตรฐานการพยาบาลที่สำคัญที่สุดขณะที่ผู้ป่วยถูกผูกยึด เพื่อให้เป็นไปตามหลักความปลอดภัยและสิทธิผู้ป่วย?",
+                choices: [
+                    "ผูกยึดด้วยเงื่อนตาย (Square knot) เพื่อป้องกันการหลุด และแก้มัดเมื่อผู้ป่วยหลับเท่านั้น",
+                    "ประเมินสัญญาณชีพและการไหลเวียนโลหิตส่วนปลาย (Capillary refill) ทุก 15 นาที และปลดพันธนาการทีละ 1-2 จุด ทุกๆ 2 ชั่วโมงเพื่อทำ ROM",
+                    "ผูกยึดขึงตึงให้แน่นที่สุด ปิดกั้นไม่ให้ญาติเข้าเยี่ยมเพื่อลดการกระตุ้น และประเมินอาการทุก 2 ชั่วโมง",
+                    "จัดให้อยู่ในห้องแยก (Seclusion) ปิดไฟให้มืดสนิท ล็อกประตู และสังเกตผ่านกล้องวงจรปิดเท่านั้น"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง มาตรฐานการผูกยึด (Restraint protocol) ต้องคำนึงถึงความปลอดภัยทางกายภาพ: ประเมินทุก 15 นาที (ดูสีผิว อุณหภูมิ คลำชีพจร เพื่อระวังเลือดไม่ไปเลี้ยง) และ ต้องปลดที่รัดเพื่อทำ Passive ROM ทุก 2 ชั่วโมง (ปลดทีละแขน/ขา ป้องกันผู้ป่วยทำร้าย)",
+                wrong_exp: "• ข้อ ก. ผิด ห้ามใช้เงื่อนตายเด็ดขาด ต้องใช้ เงื่อนกระตุก (Quick-release knot) เพื่อให้พยาบาลปลดได้ทันทีในภาวะฉุกเฉิน<br>• ข้อ ค. ผิด ไม่ควรผูกตึงหรือแน่นเกินไป (ควรสอดนิ้วได้ 1-2 นิ้ว) และการประเมินทุก 2 ชม. นั้นนานเกินไป<br>• ข้อ ง. ผิด ห้องแยกไม่ควรปิดไฟมืดสนิท และพยาบาลต้องเข้าไปประเมินใกล้ชิด ไม่ใช่ดูแค่กล้อง",
+                trick: "การผูกยึด: \"ผูกเงื่อนกระตุก สอดได้ 2 นิ้ว ดูแลทุก 15 นาที แก้มัดขยับข้อทุก 2 ชั่วโมง\"",
+                flip_trick: "หากโจทย์หลอกสถานการณ์ฉุกเฉินว่า \"ขณะผูกยึดผู้ป่วยเกิดไฟไหม้ขึ้นที่ตึก หรือผู้ป่วยเกิดอาการชักเกร็งกระตุกทั้งตัว\" การกระทำอันดับแรกคือ \"ต้องปลดเชือกผูกยึดทันที\" นี่คือเหตุผลหลักที่สภาฯ ชอบนำมาออกสอบว่าทำไมพยาบาลต้องผูกด้วย \"เงื่อนกระตุก (Quick-release knot)\" ห้ามใช้เงื่อนตายเด็ดขาด!"
+            },
+            {
+                id: 17,
+                q: "เด็กชายอายุ 4 ปี ได้รับการวินิจฉัยเป็น Autism Spectrum Disorder (ASD) มารดาพามาพบพยาบาลและบ่นว่า \"น้องไม่ยอมสบตาเลย เวลาเรียกก็ไม่หัน และชอบเอาของเล่นมาเรียงต่อกันเป็นแถวยาวๆ ถ้าย้ายของเล่นเขา เขาจะกรีดร้องโวยวาย เอามือปิดหูและโยกตัว\" การวางแผนการพยาบาลข้อใดเหมาะสมที่สุดสำหรับเด็กรายนี้?",
+                choices: [
+                    "บังคับให้เด็กสบตา (Eye contact) ทุกครั้งที่พูดด้วย เพื่อฝึกทักษะสังคม",
+                    "จัดตารางกิจวัตรประจำวันให้คงที่สม่ำเสมอ (Routine) และแจ้งล่วงหน้าหากต้องมีการเปลี่ยนแปลง",
+                    "เปลี่ยนแปลงชนิดของเล่นและสภาพแวดล้อมห้องนอนทุกสัปดาห์ เพื่อกระตุ้นพัฒนาการด้านการปรับตัว",
+                    "กอดรัดเด็กให้แน่น (Holding therapy) ทุกครั้งที่เด็กกรีดร้องโวยวายเพื่อให้สงบลง"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง ลักษณะสำคัญของเด็กออทิสติกคือ ขาดทักษะสังคม/การสื่อสาร และมีพฤติกรรมทำซ้ำๆ ยึดติดกับสิ่งเดิม (Sameness/Routine) การเปลี่ยนแปลงกะทันหันจะทำให้เด็กเกิดความตื่นตระหนกและอาละวาด (Tantrum) การพยาบาลคือต้องจัดสิ่งแวดล้อมให้คงที่ คาดเดาได้ และเตรียมตัวล่วงหน้าเสมอ",
+                wrong_exp: "• ข้อ ก. ผิด การบังคับสบตาโดยตรงจะทำให้เด็กออทิสติกเครียดและวิตกกังวล ควรใช้วิธีเรียกชื่อและค่อยๆ นำของเล่นมาล่อในระดับสายตา<br>• ข้อ ค. ผิด การเปลี่ยนของเล่นและสภาพแวดล้อมบ่อยๆ ขัดกับหลักการดูแลเด็กออทิสติกที่ต้องการความซ้ำซากจำเจ (Routine)<br>• ข้อ ง. ผิด เด็กออทิสติกมักมีปัญหาการรับรู้ทางสัมผัส (Sensory processing) การเข้าไปกอดรัดแน่นๆ ทันทีอาจทำให้เด็กยิ่งต่อต้านรุนแรงขึ้น ควรปล่อยให้อยู่ในที่ปลอดภัยจนกว่าจะสงบ",
+                trick: "ออทิสติก: \"ไม่สบตา ไม่พาที ไม่ชี้นิ้ว ชอบเรียงของ ยึดติดตารางเดิมๆ (ต้องเป๊ะ!)\"",
+                flip_trick: "หากโจทย์ถามตอนที่ \"เด็กออทิสติกกำลังอาละวาด กรีดร้อง โขกหัวรุนแรง (Tantrum)\" พยาบาลห้ามเข้าไปกอดรัดหรืออุ้มเด็ดขาด (เพราะเด็กกลุ่มนี้มีปัญหาการรับสัมผัส/Sensory) คำตอบที่ถูกต้องคือ \"จัดสิ่งแวดล้อมให้ปลอดภัย เอาของอันตรายออก และยืนดูอยู่ห่างๆ ในระยะที่มองเห็น จนกว่าเด็กจะสงบลงไปเอง (Time-out/Ignore)\""
+            },
+            {
+                id: 18,
+                q: "เด็กชายอายุ 8 ปี เป็นโรคสมาธิสั้น (ADHD) ซุกซนมาก นิ่งไม่ได้ หุนหันพลันแล่น รอคอยไม่เป็น แพทย์สั่งจ่ายยา Methylphenidate (Ritalin) พยาบาลควรให้คำแนะนำมารดาเกี่ยวกับการบริหารยาและผลข้างเคียงอย่างไรจึงจะถูกต้องที่สุด?",
+                choices: [
+                    "\"ควรให้ยาทันทีหลังอาหารเย็น เพื่อให้ยาออกฤทธิ์กดประสาทให้เด็กหลับสนิท\"",
+                    "\"ควรให้ยาพร้อมมื้ออาหารเช้าหรือหลังอาหารเช้าทันที และหลีกเลี่ยงการให้ยาหลัง 16.00 น. เพื่อป้องกันปัญหานอนไม่หลับ (Insomnia)\"",
+                    "\"ยานี้อาจทำให้เด็กมีน้ำหนักตัวเพิ่มขึ้นอย่างรวดเร็ว (Weight gain) ควรควบคุมอาหารจำพวกแป้งและน้ำตาล\"",
+                    "\"ยานี้ต้องตรวจติดตามการทำงานของตับ (Liver function test) ทุกเดือนเพราะมีพิษต่อตับสูง\""
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง ยา Methylphenidate เป็นกลุ่ม CNS Stimulant (ยากระตุ้นประสาท) ออกฤทธิ์เพิ่ม Dopamine ในสมองส่วนหน้า ทำให้เด็กโฟกัสได้ดีขึ้น แต่ ผลข้างเคียงหลักคือ เบื่ออาหาร (Anorexia) น้ำหนักลด และ นอนไม่หลับ (Insomnia) จึงแนะนำให้กินพร้อม/หลังอาหารเช้า (แก้เบื่ออาหาร) และห้ามกินช่วงเย็น/ค่ำ (แก้นอนไม่หลับ)",
+                wrong_exp: "• ข้อ ก. ผิด ยานี้ไม่ได้กดประสาทให้หลับ แต่มีฤทธิ์กระตุ้น ถ้านำไปให้ตอนเย็นเด็กจะตาค้างทั้งคืน<br>• ข้อ ค. ผิด ยานี้ทำให้ \"น้ำหนักลด (Weight loss)\" ไม่ใช่น้ำหนักเพิ่ม<br>• ข้อ ง. ผิด ยาที่มีพิษต่อตับสูงที่ต้องเจาะ LFT มักเป็นยากันชัก (เช่น Valproic acid) ยาตัวนี้ไม่จำเป็นต้องเจาะตับทุกเดือน แต่ต้องติดตาม \"ส่วนสูงและน้ำหนัก (Growth monitoring)\" แทน",
+                trick: "ยาสมาธิสั้น (Ritalin): \"กินเช้า (หลังข้าว) ห้ามกินเย็น เพราะยาทำให้ ตื่นตัว กินข้าวไม่ลง น้ำหนักลด!\"",
+                flip_trick: "หากโจทย์ไม่ได้ถามเรื่องยา Ritalin แต่ถามถึง \"การปรับพฤติกรรมและสิ่งแวดล้อมในห้องเรียน\" สำหรับเด็กสมาธิสั้น ให้เลือกช้อยส์ \"การให้แรงเสริมทางบวก (Token economy/ให้ดาว) เมื่อเด็กทำพฤติกรรมที่พึงประสงค์\" หรือ \"จัดให้นั่งแถวหน้าสุดใกล้โต๊ะครู และนั่งห่างจากหน้าต่าง/ประตูห้อง เพื่อลดสิ่งเร้าที่ทำให้วอกแวก\""
+            },
+            {
+                id: 19,
+                q: "ผู้ป่วยหญิงอายุ 16 ปี วินิจฉัยเป็น Anorexia Nervosa มีรูปร่างผอมซูบมาก (BMI = 14) แต่ยังคงบ่นว่าตนเองอ้วนและปฏิเสธการรับประทานอาหาร ผู้ป่วยถูกรับไว้รักษาในโรงพยาบาลเนื่องจากมีภาวะเกลือแร่ผิดปกติ การกำหนดข้อตกลงและหลักการพยาบาลในช่วงเวลาที่ผู้ป่วยรับประทานอาหารข้อใดเหมาะสมที่สุด?",
+                choices: [
+                    "อนุญาตให้ผู้ป่วยรับประทานอาหารในห้องคนเดียวได้ เพื่อลดความกดดันและความอับอาย",
+                    "ให้เวลาผู้ป่วยรับประทานอาหารไม่เกิน 30-45 นาที และพยาบาลต้องเฝ้าสังเกตอย่างใกล้ชิดต่อเนื่องไปอีก 1-2 ชั่วโมงหลังมื้ออาหาร",
+                    "วางท่อให้อาหารทางสายยาง (Nasogastric tube) ทันทีในทุกมื้อ เพื่อป้องกันภาวะทุพโภชนาการ",
+                    "ชวนผู้ป่วยพูดคุยเรื่องจำนวนแคลอรี่และคุณค่าทางโภชนาการขณะกำลังรับประทานอาหาร เพื่อปรับเปลี่ยนความคิด"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง ผู้ป่วย Anorexia/Bulimia มักมีพฤติกรรมแอบซ่อนอาหาร แอบเขี่ยทิ้ง หรือแอบไปล้วงคออาเจียนหลังกินเสร็จ (Purging) การพยาบาลคือ จำกัดเวลาทาน (Time limit) 30-45 นาที (เพื่อไม่ให้หมกมุ่นเขี่ยอาหารเล่น) และที่สำคัญที่สุดคือ ต้องเฝ้าระวัง (Observe) ต่ออีก 1-2 ชม. (บางตำรา 1 ชม.) โดยเฉพาะห้ามเข้าห้องน้ำคนเดียวหลังมื้ออาหาร เพื่อป้องกันการล้วงคออาเจียน",
+                wrong_exp: "• ข้อ ก. ผิด ห้ามปล่อยให้ทานคนเดียวเด็ดขาด เพราะผู้ป่วยจะแอบทิ้งอาหาร<br>• ข้อ ค. ผิด การใส่ NG tube เป็นทางเลือกสุดท้าย (Last resort) เมื่อผู้ป่วยวิกฤต/ปฏิเสธอาหารรุนแรงจนอันตรายถึงชีวิต ไม่ใช่ First action<br>• ข้อ ง. ผิด ห้ามพูดคุยเรื่อง \"อาหาร รูปร่าง แคลอรี่\" ขณะทานข้าว เพราะจะยิ่งกระตุ้นความวิตกกังวล (Anxiety) ควรคุยเรื่องทั่วไป (Neutral topics)",
+                trick: "Eating Disorder: \"จำกัดเวลาขบเคี้ยว เฝ้าติดหนีบหลังมื้ออาหาร ห้ามคุยเรื่องน้ำหนัก/แคลอรี่ตอนกินข้าว\"",
+                flip_trick: "หากโจทย์เปลี่ยนจากโรคคลั่งผอม (Anorexia) เป็นโรคกินจุแล้วล้วงคอ (Bulimia) ข้อแตกต่างที่มักออกสอบคือ ผู้ป่วยกลุ่ม Bulimia มักจะ \"มีน้ำหนักตัวอยู่ในเกณฑ์ปกติ (Normal weight)\" แต่จะมีแผลด้านหลังมือ (Russell's sign) จากการล้วงคอ และฟันผุจากกรดกระเพาะ แต่กฎเหล็กการดูแลคือ \"ต้องจำกัดเวลาทานและเฝ้าจับตาดูหลังกินข้าว 1-2 ชั่วโมง\" ยังคงใช้เหมือนกันเป๊ะ!"
+            },
+            {
+                id: 20,
+                q: "วัยรุ่นชายอายุ 15 ปี ถูกส่งมารับการบำบัดเนื่องจากติดเกมรุนแรง (Game Addiction) ผู้ป่วยเล่นเกมวันละ 12 ชั่วโมง ไม่ยอมไปโรงเรียน มีพฤติกรรมก้าวร้าว ทุบตีมารดาเมื่อถูกยึดโทรศัพท์มือถือ ตามหลักการดูแลผู้ป่วยเด็กและวัยรุ่นที่มีปัญหาจิตเวช การพยาบาลข้อใดเป็นเป้าหมายระยะเริ่มต้น (Initial goal) และเป็นวิธีการที่เหมาะสมที่สุด?",
+                choices: [
+                    "กำหนดให้ผู้ป่วยหยุดเล่นเกมโดยเด็ดขาด (Cold turkey) ทันทีตั้งแต่วันแรกที่รับเข้าบำบัด",
+                    "สร้างสัมพันธภาพและเจรจาต่อรองร่วมกับผู้ป่วยและครอบครัว เพื่อกำหนดกฎเกณฑ์ (Setting limits) และตารางเวลาการเล่นเกมที่ชัดเจน",
+                    "ให้ยาคลายกังวล (Antianxiety drugs) ทุกครั้งที่ผู้ป่วยต้องการเล่นเกม เพื่อกดอาการอยาก",
+                    "แยกผู้ป่วยออกจากครอบครัวชั่วคราว เพื่อลดการปะทะ และส่งเข้าค่ายฝึกระเบียบวินัยทหาร"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง การรักษาภาวะติดเกมต้องอาศัยความร่วมมือจากครอบครัว (Family therapy) เป้าหมายเบื้องต้นคือการตกลงร่วมกัน (Contract) และการ ตั้งกฎเกณฑ์ (Setting limits/Boundary) เช่น กำหนดเวลาเล่นที่ชัดเจน โดยค่อยๆ ลดเวลาลงร่วมกับการหากิจกรรมอื่นทดแทน (Alternative activities) ที่น่าสนใจ",
+                wrong_exp: "• ข้อ ก. ผิด การหักดิบ (Cold turkey) จะทำให้ผู้ป่วยเกิดอาการถอน (Withdrawal/Craving) หงุดหงิด และนำไปสู่ความก้าวร้าวรุนแรง (พังของ/ทำร้ายคน)<br>• ข้อ ค. ผิด ไม่มีการใช้ยาคลายกังวลเพื่อรักษาอาการอยากเล่นเกมโดยตรง<br>• ข้อ ง. ผิด การใช้ความรุนแรงหรืออำนาจบังคับเด็ดขาด (ค่ายทหาร) ไม่ใช่การบำบัดทางจิตเวช และไม่ได้แก้ปัญหาที่ต้นเหตุความสัมพันธ์ในครอบครัว",
+                trick: "Game Addiction: \"ห้ามหักดิบ ต้องตั้งกฎร่วมกัน (Set limit) และหากิจกรรมอื่นทดแทนหน้าจอ\"",
+                flip_trick: "หากโจทย์ระบุสถานการณ์ว่า \"พ่อแม่ใจอ่อน ยอมคืนโทรศัพท์มือถือให้เมื่อลูกอาละวาดหรือขู่ฆ่าตัวตาย\" คำตอบของการพยาบาลจะต้องพุ่งเป้าไปที่ครอบครัว คือ \"ทำครอบครัวบำบัด (Family therapy) โดยเน้นให้พ่อแม่ตระหนักถึงความสำคัญของการยืนหยัดในกฎเกณฑ์ (Consistency) และพ่อแม่ต้องปฏิบัติไปในทิศทางเดียวกันอย่างเด็ดขาด\""
+            },
+            {
+                id: 21,
+                q: "ผู้ป่วยชายอายุ 40 ปี วินิจฉัยเป็นโรคจิตเภท (Schizophrenia) มีอาการหวาดระแวง (Paranoia) ปฏิเสธการรับประทานอาหารและน้ำมา 2 วัน ผู้ป่วยบอกพยาบาลด้วยท่าทีหวาดกลัวว่า \"พวกแกใส่ยาพิษลงในข้าว จะหลอกฆ่าฉัน ฉันไม่กินเด็ดขาด!\" การพยาบาลที่เหมาะสมที่สุดในการแก้ไขปัญหาโภชนาการของผู้ป่วยรายนี้คือข้อใด?",
+                choices: [
+                    "พยาบาลตักอาหารและชิมให้ผู้ป่วยดูต่อหน้า เพื่อยืนยันว่าไม่มีพิษ",
+                    "อธิบายด้วยเหตุผลว่าโรงพยาบาลมีมาตรฐานความปลอดภัย ไม่มีใครนำยาพิษมาใส่ในอาหารได้",
+                    "จัดอาหารที่อยู่ในภาชนะปิดมิดชิด (Sealed packages) เช่น นมกล่อง ขนมปังห่อ หรือผลไม้ที่ยังไม่ปอกเปลือกให้ผู้ป่วย",
+                    "รายงานแพทย์เพื่อขอแผนการรักษาในการใส่สายยางให้อาหาร (Nasogastric tube) ทันทีเพื่อป้องกันภาวะขาดสารอาหาร"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง ผู้ป่วยที่มีความหลงผิดว่าถูกปองร้าย (Persecutory delusion) มักจะระแวงการถูกวางยาพิษ การให้อาหารที่ยังไม่ถูกเปิด แกะ หรือปรุงแต่ง (เช่น ไข่ต้มทั้งเปลือก นมกล่อง กล้วย) จะช่วยลดความระแวงลงได้มากที่สุด เพราะผู้ป่วยจะรู้สึกว่ายังไม่มีใครสามารถแอบใส่ยาพิษเข้าไปได้",
+                wrong_exp: "• ข้อ ก. ผิด การชิมให้ดู ผู้ป่วยอาจคิดไปเองว่า \"พยาบาลมียาถอนพิษ\" หรือ \"พยาบาลตักกินตรงส่วนที่ไม่มีพิษ” ซึ่งไม่ได้ช่วยลดความระแวงลงในระยะยาว<br>• ข้อ ข. ผิด การใช้เหตุผลโต้แย้งกับความหลงผิด (Delusion) จะไม่ได้ผลและอาจทำให้ผู้ป่วยต่อต้านมากขึ้น<br>• ข้อ ง. ผิด เป็นการแก้ปัญหาที่รุนแรงและล่วงล้ำร่างกาย (Invasive) เกินไปสำหรับพยาบาลด่านแรก ควรใช้วิธีปรับเปลี่ยนรูปแบบอาหารก่อน",
+                trick: "ผู้ป่วยระแวงโดนวางยาพิษ -> \"เสิร์ฟอาหารห่อมิดชิด ผลไม้มีเปลือก นมกล่อง ให้แกะเอง\"",
+                flip_trick: "หากโจทย์เปลี่ยนเป็นผู้ป่วยบอกว่า \"อาหารนี้มีกลิ่นเหม็นเน่าเหมือนศพ\" (หูแว่ว/ได้กลิ่นหลอน) การพยาบาลคือ เสนอให้ผู้ป่วยลองดมหรือชิมอาหารชนิดอื่นแทนการโต้เถียง"
+            },
+            {
+                id: 22,
+                q: "ผู้ป่วยหญิงอายุ 28 ปี วินิจฉัยเป็น Bipolar Disorder ระยะ Manic episode มีพฤติกรรมแต่งกายโป๊ แต่งหน้าจัด เดินไปมาตลอดเวลา (Pacing) พูดจาเสียงดัง และเข้าไปก้าวก่ายผู้ป่วยรายอื่น พยาบาลต้องการจัดกิจกรรมให้ผู้ป่วยเพื่อระบายพลังงาน (Energy release) กิจกรรมในข้อใดเหมาะสมที่สุดสำหรับผู้ป่วยรายนี้?",
+                choices: [
+                    "กิจกรรมกลุ่มบำบัดวาดภาพร่วมกับผู้ป่วยโรคซึมเศร้า",
+                    "กิจกรรมแข่งขันกีฬาประเภททีม เช่น วอลเลย์บอล เพื่อให้ผู้ป่วยได้ออกกำลังกายเต็มที่",
+                    "กิจกรรมที่ต้องใช้สมาธิและรายละเอียดสูง เช่น การร้อยลูกปัด หรือถักโครเชต์",
+                    "กิจกรรมที่ใช้แรงกายแบบทำคนเดียว (Solitary physical activity) เช่น การกวาดใบไม้ หรือเช็ดโต๊ะ"
+                ],
+                ans: 4,
+                correct_exp: "ข้อ ง. ถูกต้อง ผู้ป่วย Manic มีพลังงานล้นเหลือ (Hyperactive) ต้องการการระบายออก แต่ ข้อควรระวังคือ ต้องหลีกเลี่ยงกิจกรรมกลุ่มและการแข่งขัน เพราะผู้ป่วยจะไปก้าวก่าย (Intrusive) หรือหงุดหงิดใส่คนอื่นจนเกิดการทะเลาะวิวาท กิจกรรมที่เหมาะสมคือ กิจกรรมที่ทำคนเดียว (Solitary) ใช้กล้ามเนื้อมัดใหญ่ (Gross motor) และไม่ซับซ้อน เช่น ถูพื้น เช็ดโต๊ะ กวาดลาน",
+                wrong_exp: "• ข้อ ก. และ ข. ผิด เพราะเป็นกิจกรรมกลุ่มและมีการแข่งขัน (Competitive) จะยิ่งกระตุ้นอารมณ์ Manic ให้พลุ่งพล่านและเกิดการปะทะ<br>• ข้อ ค. ผิด กิจกรรมร้อยลูกปัดใช้สมาธิสูง (Fine motor) ผู้ป่วย Manic มีสมาธิสั้น (Distractibility) จะทำไม่ได้ หงุดหงิด และล้มเลิกไปในที่สุด",
+                trick: "กิจกรรม Manic: \"ใช้แรงเยอะๆ ทำคนเดียว ไม่ต้องแข่งกับใคร ไม่ต้องใช้สมาธิมาก (กวาดพื้น ถูพื้น เช็ดกระจก)\"",
+                flip_trick: "หากโจทย์ไม่ได้ถามเรื่องกิจกรรม แต่ถามเรื่อง \"การจัดอาหาร\" ให้ผู้ป่วย Manic ที่เดินพล่านไปมาตลอดเวลา ห้ามจัดให้นั่งกินร่วมกับผู้อื่น แต่ต้องจัด \"Finger food\" (อาหารหยิบจับกินง่าย ให้พลังงานสูง เช่น แซนด์วิช นมกล่อง ข้าวเหนียวหมูปิ้ง) เพื่อให้ผู้ป่วยเดินไปกินไปได้โดยไม่ขาดสารอาหาร"
+            },
+            {
+                id: 23,
+                q: "ผู้ป่วยชายอายุ 55 ปี ป่วยเป็น Major Depressive Disorder (MDD) เคยพยายามผูกคอตายเมื่อ 1 สัปดาห์ก่อนหน้านี้ ตลอดเวลาที่อยู่หอผู้ป่วยมีอาการซึมเศร้า แยกตัว แต่วันนี้ผู้ป่วยมีสีหน้าสดใสขึ้นอย่างเห็นได้ชัด เดินเข้าไปพูดคุยกับเพื่อนผู้ป่วยคนอื่น และนำนาฬิกาเรือนโปรดของตนเองไปมอบให้พยาบาลพร้อมกล่าวว่า \"ผมคงไม่ได้ใช้มันแล้ว ฝากพี่พยาบาลดูแลต่อด้วยนะครับ” การประเมินและการกระทำอันดับแรกของพยาบาลคือข้อใด?",
+                choices: [
+                    "ประเมินว่าอาการซึมเศร้าของผู้ป่วยดีขึ้นมาก และบันทึกรายงานความก้าวหน้าในการรักษา",
+                    "รับนาฬิกาไว้เพื่อรักษาน้ำใจ และสนับสนุนให้ผู้ป่วยทำกิจกรรมกลุ่มต่อไป",
+                    "ประเมินความเสี่ยงในการฆ่าตัวตายซ้ำทันที โดยถามผู้ป่วยตรงๆ ถึงความคิดและแผนการทำร้ายตนเอง",
+                    "ปฏิเสธการรับของขวัญ และแจ้งญาติให้มารับผู้ป่วยกลับบ้านเนื่องจากอาการทุเลาแล้ว"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง สัญญาณเตือนที่อันตรายที่สุด (Red flag) ของผู้ป่วยซึมเศร้าคือ \"การที่จู่ๆ อาการก็ดีขึ้นอย่างกะทันหัน (Sudden improvement) ร่วมกับการแจกจ่ายของรักของหวง (Giving away prized possessions)\" อาการนี้ไม่ได้แปลว่าหายป่วย แต่แปลว่าผู้ป่วย \"ตัดสินใจเด็ดขาดแล้วที่จะตาย\" (คลายความกังวลลังเลใจไปแล้ว) พยาบาลต้องประเมิน Suicide risk ซ้ำทันทีโดยการถามตรงๆ (Direct question)",
+                wrong_exp: "• ข้อ ก. ผิด เป็นการประเมินที่ผิดพลาดอย่างร้ายแรงและนำไปสู่การเสียชีวิตของผู้ป่วยได้<br>• ข้อ ข. และ ง. ผิด การรับของขวัญหรือรีบให้กลับบ้านโดยไม่ประเมินความเสี่ยง จะทำให้ผู้ป่วยนำแผนฆ่าตัวตายไปปฏิบัติจริง",
+                trick: "ความเสี่ยงฆ่าตัวตาย: \"ซึมเศร้าอยู่ดีๆ ร่าเริงขึ้นมา + ยกสมบัติให้คนอื่น = เตรียมตัวตาย 100% ต้องจับตาดู 1:1 ทันที!\"",
+                flip_trick: "หากโจทย์เปลี่ยนเป็นผู้ป่วยซึมเศร้ารุนแรงและ \"เพิ่งได้รับยาแก้ซึมเศร้ามา 1-2 สัปดาห์\" อาการดูมีแรงขึ้น ลุกจากเตียงได้ ให้ระวังทันที! เพราะนี่คือ \"ช่วงที่เสี่ยงฆ่าตัวตายสูงที่สุด\" (พลังงานกายกลับมาแล้ว แต่ความเศร้ายั้งคิดยังไม่ดีขึ้น) พยาบาลต้องเฝ้าระวัง 1:1"
+            },
+            {
+                id: 24,
+                q: "หญิงวัยทำงานอายุ 35 ปี มาที่ห้องฉุกเฉินด้วยอาการใจสั่น หายใจไม่ออก เหงื่อแตก รู้สึกเหมือนตัวเองกำลังจะตาย (Fear of dying) แพทย์ตรวจคลื่นไฟฟ้าหัวใจ (EKG) และสัญญาณชีพพบว่าปกติทุกอย่าง และวินิจฉัยว่าผู้ป่วยมีภาวะ Panic attack การพยาบาลในระยะเฉียบพลัน (Acute phase) ที่สำคัญและเหมาะสมที่สุดคือข้อใด?",
+                choices: [
+                    "อธิบายกลไกการเกิดโรค Panic ให้ผู้ป่วยฟังอย่างละเอียด เพื่อให้ผู้ป่วยเข้าใจว่าตนเองไม่ได้เป็นโรคหัวใจ",
+                    "ปล่อยให้ผู้ป่วยอยู่คนเดียวในห้องที่เงียบสงบ เพื่อให้ผู้ป่วยจัดการกับความกลัวด้วยตนเอง",
+                    "อยู่เป็นเพื่อนผู้ป่วย (Stay with patient) แสดงท่าทีสงบ และใช้คำพูดที่สั้น กระชับ ชัดเจน เพื่อให้ความมั่นใจเรื่องความปลอดภัย",
+                    "แนะนำให้ผู้ป่วยหายใจเข้าออกลึกๆ และเร็วๆ (Hyperventilation) เพื่อเพิ่มออกซิเจนไปเลี้ยงสมอง"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง ในขณะที่ผู้ป่วยเกิด Panic attack ระดับความวิตกกังวลจะอยู่ในขั้นรุนแรงที่สุด (Panic level) ผู้ป่วยจะไม่สามารถรับรู้หรือเรียนรู้อะไรได้เลย การพยาบาลที่สำคัญที่สุดคือ \"การปรากฏตัว (Presence)\" พยาบาลต้องอยู่เป็นเพื่อน ห้ามทิ้งผู้ป่วยไว้คนเดียวเด็ดขาด เพราะผู้ป่วยกลัวตายมาก และต้องสื่อสารด้วยประโยคสั้นๆ (Short/Simple sentences)",
+                wrong_exp: "• ข้อ ก. ผิด ในระยะ Acute ผู้ป่วยไม่มีสมาธิฟังคำอธิบายทางการแพทย์ยาวๆ เก็บไว้ทำในระยะที่อาการสงบแล้ว<br>• ข้อ ข. ผิด ห้ามทิ้งผู้ป่วยให้อยู่คนเดียว (Do not leave patient alone)<br>• ข้อ ง. ผิด ผู้ป่วย Panic มักหายใจเร็วอยู่แล้ว (Hyperventilation) ซึ่งทำให้เกิดภาวะด่างจากการหายใจ (Respiratory alkalosis) ยิ่งทำให้มือจีบเกร็ง ควรแนะนำให้หายใจช้าๆ ในถุงกระดาษ (Paper bag) หากมีอาการชา/เกร็ง",
+                trick: "Panic attack: \"ตอนกำลังเป็น -> ห้ามทิ้ง ห้ามสอน พูดสั้นๆ อยู่ข้างๆ ให้ความมั่นใจว่าปลอดภัย\"",
+                flip_trick: "หากโจทย์ระบุว่าผู้ป่วย Panic มีอาการ \"หายใจหอบลึกและเร็วมาก (Hyperventilation) จนมือจีบเกร็ง ชารอบปาก\" (ภาวะด่างจากการหายใจ) การพยาบาลอันดับแรกคือต้องให้ผู้ป่วย \"หายใจในถุงกระดาษ (Paper bag) หรืออุ้งมือตัวเอง\" เพื่อดึงคาร์บอนไดออกไซด์กลับเข้าสู่ร่างกาย"
+            },
+            {
+                id: 25,
+                q: "ผู้ป่วยชายอายุ 25 ปี วินิจฉัยเป็นโรคย้ำคิดย้ำทำ (OCD) มีพฤติกรรมย้ำทำ (Compulsion) คือต้องตรวจสอบการล็อกประตูตู้เสื้อผ้าและหน้าต่างซ้ำๆ ถึง 20 รอบก่อนออกจากห้อง ทำให้ผู้ป่วยไปเข้าร่วมกิจกรรมกลุ่มสายเสมอ ในระยะเริ่มต้นของการเข้ารับการรักษา (Initial phase of treatment) พยาบาลควรมีแนวทางการดูแลพฤติกรรมนี้อย่างไร?",
+                choices: [
+                    "สั่งห้ามผู้ป่วยตรวจสอบล็อกประตูอย่างเด็ดขาด และล็อกห้องทันทีที่ถึงเวลากิจกรรม",
+                    "อนุญาตและเผื่อเวลาให้ผู้ป่วยได้ทำพฤติกรรมย้ำทำตามความต้องการก่อน เพื่อลดความวิตกกังวล",
+                    "ตำหนิผู้ป่วยที่มาสาย เพื่อให้ผู้ป่วยตระหนักถึงผลกระทบที่เกิดขึ้นกับส่วนรวม",
+                    "จัดให้ผู้ป่วยทำหน้าที่เป็นผู้นำกลุ่ม เพื่อเบี่ยงเบนความสนใจจากความวิตกกังวล"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง ในระยะแรกของการรักษา (Initial phase) พยาบาล \"ต้องอนุญาต\" ให้ผู้ป่วยทำพฤติกรรมย้ำทำได้ (Allow ritual behavior) และจัดสรรเวลาล่วงหน้าให้ (เช่น ปลุกให้ตื่นเร็วขึ้น 30 นาที) เพราะพฤติกรรมเหล่านี้คือกลไกการลดความวิตกกังวล หากห้ามทันที ผู้ป่วยจะเกิด Panic ได้ เมื่อผู้ป่วยพร้อม จึงค่อยเริ่มกระบวนการปรับพฤติกรรม (Exposure and Response Prevention) ในระยะต่อไป",
+                wrong_exp: "• ข้อ ก. ผิด การสั่งห้าม/ขัดขวางทันที (Block compulsion) จะทำให้ระดับความวิตกกังวลพุ่งทะลุขีดจำกัด<br>• ข้อ ค. ผิด การตำหนิจะเพิ่มความเครียดและความรู้สึกผิดให้ผู้ป่วย<br>• ข้อ ง. ผิด การเป็นผู้นำกลุ่มอาจสร้างความกดดัน (Stress) มากเกินไปสำหรับระยะเริ่มต้น",
+                trick: "OCD: \"ระยะแรก = ปล่อยให้ทำ (เผื่อเวลาให้) // ระยะหลัง = หน่วงเวลา ไม่ให้ทำ (Response prevention)\"",
+                flip_trick: "หากโจทย์พลิกเป็นสถานการณ์ที่ผู้ป่วย \"ขอให้พยาบาลช่วยเช็กล็อกประตูให้หน่อย\" เพื่อลดความกังวล พยาบาล ห้ามทำแทนเด็ดขาด! เพราะเป็นการส่งเสริมพฤติกรรมย้ำคิด (Reinforce compulsion) ควรตอบว่า \"พยาบาลเข้าใจว่าคุณกังวล แต่คุณต้องเป็นคนตรวจสอบเองค่ะ\""
+            },
+            {
+                id: 26,
+                q: "ทหารผ่านศึกวินิจฉัยเป็น Post-Traumatic Stress Disorder (PTSD) ขณะนั่งพักผ่อนในหอผู้ป่วย จู่ๆ มีเสียงประทัดดังขึ้นจากภายนอกโรงพยาบาล ผู้ป่วยแสดงอาการตกใจสุดขีด ทิ้งตัวลงหมอบใต้โต๊ะ เอามือปิดศีรษะ และตะโกนว่า \"หลบเร็ว! ระเบิดลง!\" (Flashback) การพยาบาลเพื่อจัดการกับภาวะนี้ที่เหมาะสมและปลอดภัยที่สุดคือข้อใด?",
+                choices: [
+                    "เดินเข้าไปด้านหลัง แตะไหล่ผู้ป่วยเบาๆ เพื่อเรียกสติให้กลับมา",
+                    "ยืนรักษาระยะห่างที่ปลอดภัย เรียกชื่อผู้ป่วยด้วยน้ำเสียงราบเรียบ และบอกผู้ป่วยว่าตอนนี้อยู่ที่ไหน (Grounding technique)",
+                    "ปล่อยให้ผู้ป่วยหมอบอยู่ใต้โต๊ะจนกว่าจะรู้สึกปลอดภัยเอง โดยไม่เข้าไปแทรกแซง",
+                    "เข้าไปพยุงผู้ป่วยให้ลุกขึ้นทันที พร้อมบอกว่า \"ไม่มีระเบิดหรอกครับ นี่มันโรงพยาบาล\""
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง เมื่อผู้ป่วยมีอาการ Flashback (รู้สึกเหมือนเหตุการณ์เลวร้ายกำลังเกิดขึ้นจริงในปัจจุบัน) พยาบาลต้องใช้เทคนิคยึดเหนี่ยวกับปัจจุบัน (Grounding technique) โดยการเรียกชื่อ บอกวันเวลา สถานที่ และย้ำความปลอดภัย สิ่งสำคัญคือ ต้องรักษาระยะห่าง (Maintain safe distance)",
+                wrong_exp: "• ข้อ ก. และ ง. ผิด ข้อห้ามเด็ดขาด คือการเข้าไปสัมผัสตัวผู้ป่วยจากด้านหลัง หรือสัมผัสโดยกะทันหัน ในขณะที่ผู้ป่วยกำลัง Flashback เพราะผู้ป่วยอาจมีปฏิกิริยาตอบโต้เพื่อป้องกันตัว (Startle response/Combat reflex) และทำร้ายพยาบาลได้<br>• ข้อ ค. ผิด การละเลยไม่ช่วยเหลือจะทำให้ผู้ป่วยจมอยู่ในสภาวะตื่นตระหนกนานเกินไป",
+                trick: "PTSD ตอนมี Flashback: \"ห้ามแตะตัวกะทันหัน! ยืนห่างๆ เรียกชื่อดังๆ ดึงสติกลับมาโลกปัจจุบัน (Reorientation)\"",
+                flip_trick: "หากโจทย์เป็นผู้ป่วย PTSD ที่ \"หลีกเลี่ยง (Avoidance)\" ไม่ยอมพูดถึงเหตุการณ์สะเทือนขวัญเลย พยาบาล ห้ามบังคับหรือเค้นให้เล่าเด็ดขาด จนกว่าจะสร้างสัมพันธภาพและผู้ป่วยรู้สึกปลอดภัยพร้อมที่จะเล่าเอง"
+            },
+            {
+                id: 27,
+                q: "ผู้ป่วยหญิงอายุ 40 ปี มาตรวจที่แผนกผู้ป่วยนอกจิตเวชด้วยอาการบ่นปวดท้อง ปวดหลัง และปวดศีรษะเรื้อรัง (Somatic Symptom Disorder) ผู้ป่วยได้รับการตรวจทางร่างกายและห้องปฏิบัติการอย่างละเอียดแล้วไม่พบความผิดปกติทางร่างกายหรือพยาธิสภาพใดๆ ผู้ป่วยมักมีประวัติความเครียดในครอบครัวและขัดแย้งกับสามี อาการของผู้ป่วยเข้าได้กับความผิดปกติกลุ่มใด?",
+                choices: [
+                    "Dissociative Disorder (โรคหลายบุคลิก / ลืมตัวตน)",
+                    "Somatic Symptom Disorder (โรคอาการทางกายจากความเครียด)",
+                    "Conversion Disorder (โรคอัมพาต/ตาบอดจากความเครียด)",
+                    "Factitious Disorder หรือ Malingering (การแกล้งป่วย)"
+                ],
+                ans: 2,
+                correct_exp: "Somatic Symptom Disorder คือกลุ่มโรคที่ผู้ป่วยมีความทุกข์ทรมานจาก 'อาการทางกาย' (เช่น ปวดท้อง ปวดหลัง อ่อนเพลีย) จริงๆ แต่หมอตรวจไม่พบสาเหตุทางกาย อาการเหล่านี้มักมีความเชื่อมโยงกับความเครียดในจิตใจที่แปรเปลี่ยนมาเป็นอาการทางกาย (Somatization)",
+                wrong_exp: "• ข้อ 1 ผิด: Dissociative คือการตัดขาดจากความทรงจำหรือตัวตน (เช่น ความจำเสื่อมหนีปัญหา)<br>• ข้อ 3 ผิด: Conversion จะมาด้วยอาการทาง 'ระบบประสาท' แบบเฉียบพลัน (เช่น ทะเลาะกับสามีแล้วตาบอด หรือแขนขาชาขยับไม่ได้ทันที) ไม่ใช่อาการปวดจุกจิกทั่วไป<br>• ข้อ 4 ผิด: แกล้งป่วยคือผู้ป่วยรู้ตัวว่าไม่ได้เป็นอะไร แต่แกล้งทำเพื่อหวังผลประโยชน์ (ใบรับรองแพทย์/เงิน) แต่เคสนี้คนไข้ปวดจริงๆ",
+                trick: "เครียดจัด -> เปลี่ยนเป็น 'ปวดนั่นปวดนี่ แต่หมอตรวจไม่เจออะไร' = Somatic Symptom Disorder (คนไข้ทรมานจริง ไม่ได้แกล้ง)",
+                flip_trick: "พยาบาลควรทำอย่างไรกับผู้ป่วยกลุ่มนี้? ตอบ: 'ยอมรับว่าผู้ป่วยมีอาการเจ็บปวดจริง' แต่กำหนดขอบเขตเวลาในการบ่นเรื่องอาการทางกาย และเบี่ยงเบนความสนใจไปที่ความรู้สึกหรือความเครียด ห้ามบอกว่า 'คุณคิดไปเอง' เด็ดขาด"
+            },
+            {
+                id: 28,
+                q: "ผู้ป่วยชายอายุ 50 ปี เข้ารับการรักษาด้วยโรคกระเพาะอาหารอักเสบ ผู้ป่วยมีประวัติดื่มสุราขาววันละ 1 ขวดมา 10 ปี หลังเข้ารับการรักษาในโรงพยาบาลได้ 48 ชั่วโมง ผู้ป่วยมีอาการกระสับกระส่าย เหงื่อแตกโชก มือสั่นรุนแรง และตะโกนโวยวายว่า \"ช่วยด้วย! แมลงสาบไต่เต็มเตียงไปหมดแล้ว!\" พยาบาลประเมินพบสัญญาณชีพ T 38.5 C, HR 120 ครั้ง/นาที, BP 160/100 mmHg การพยาบาลที่สำคัญที่สุดเพื่อป้องกันอันตรายถึงชีวิตคือข้อใด?",
+                choices: [
+                    "ให้ยาต้านโรคจิต (Antipsychotic drugs) ตามแผนการรักษาเพื่อระงับอาการเห็นภาพหลอน",
+                    "ผูกยึดผู้ป่วย 4 จุดทันที เพื่อป้องกันการตกเตียง และจัดให้อยู่ในห้องมืด",
+                    "ประเมินแบบประเมิน CIWA-Ar รายงานแพทย์ด่วนเพื่อพิจารณาให้ยา Lorazepam หรือ Diazepam แบบฉีด และเตรียมฉีด Vitamin B1 (Thiamine)",
+                    "ให้ผู้ป่วยดื่มน้ำเกลือแร่มากๆ และอธิบายความจริงว่าไม่มีแมลงสาบ (Present reality)"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง อาการที่เกิดขึ้นหลังหยุดเหล้า 48-72 ชม. (สั่น เหงื่อแตก ไข้ ความดันสูง เห็นภาพหลอนสัตว์ตัวเล็กๆ) คือภาวะ Alcohol Withdrawal Delirium (Delirium Tremens - DTs) ซึ่งถือเป็นภาวะฉุกเฉินทางจิตเวช (Psychiatric emergency) ที่อันตรายถึงชีวิต (ตายจากชัก/หัวใจวาย) การรักษาหลักคือการให้ยาทดแทนกลุ่ม Benzodiazepine (เช่น Diazepam) ตามคะแนนประเมิน CIWA และต้องให้ Vitamin B1 (Thiamine) เสมอเพื่อป้องกันสมองเสื่อมถาวร (Wernicke-Korsakoff syndrome)",
+                wrong_exp: "• ข้อ ก. ผิด ยาต้านโรคจิต (Antipsychotic) เช่น Haloperidol อาจกด seizure threshold ทำให้ผู้ป่วย \"ชัก\" ได้ง่ายขึ้น มักไม่ให้เป็นยาหลักใน DTs<br>• ข้อ ข. ผิด ห้องมืดจะยิ่งกระตุ้นให้เกิดภาพลวงตา (Illusion) หรือภาพหลอน (Hallucination) รุนแรงขึ้น<br>• ข้อ ง. ผิด การ present reality ใช้ไม่ได้ผลในคนไข้ Delirium ที่กำลังสับสนรุนแรง",
+                trick: "ถอนเหล้า (DTs): \"หยุดเหล้า 2-3 วัน -> มือสั่น เหงื่อแตก เห็นแมลง/งู ไต่ตามตัว -> รีบเจาะ CIWA -> ให้ Diazepam + ฉีด Thiamine (B1) กันสมองพัง\"",
+                flip_trick: "หากโจทย์เปลี่ยนเป็นผู้ป่วยเพิ่งถูกหามส่ง ER ในสภาพ \"เมาเละเทะ (Alcohol Intoxication)\" ยังไม่ถึงขั้นถอนเหล้า การพยาบาลอันดับแรกไม่ใช่การให้ยา แต่คือ \"การจัดท่านอนตะแคงป้องกันการสำลัก (Aspiration) และประเมินการหายใจ\""
+            },
+            {
+                id: 29,
+                q: "ผู้ป่วยหญิงอายุ 20 ปี วินิจฉัยเป็น Borderline Personality Disorder (BPD) มีรอยกรีดข้อมือหลายแห่ง ผู้ป่วยเดินเข้ามาหาพยาบาลเวรดึกและกล่าวว่า \"พี่พยาบาลเวรดึกใจดีและเข้าใจหนูที่สุดเลยค่ะ ไม่เหมือนพี่เวรบ่าย หน้าบูดตลอดเวลา ไม่ยอมให้หนูยืมโทรศัพท์โทรหาแฟน พี่ให้หนูยืมโทรศัพท์หน่อยนะคะ หนูขอคุยแค่ 2 นาที\" พฤติกรรมของผู้ป่วยตรงกับกลไกทางจิตข้อใด และพยาบาลควรจัดการอย่างไร?",
+                choices: [
+                    "Manipulation / ให้ยืมโทรศัพท์เพื่อสร้างสัมพันธภาพและป้องกันไม่ให้ผู้ป่วยทำร้ายตนเอง",
+                    "Splitting behavior / อธิบายกฎระเบียบของหอผู้ป่วยอย่างชัดเจน (Firm) และสื่อสารให้ทีมพยาบาลทุกเวรรับทราบแนวทางปฏิบัติให้ตรงกัน",
+                    "Projection / ตำหนิพยาบาลเวรบ่ายให้ผู้ป่วยฟังเพื่อให้ผู้ป่วยรู้สึกมีพวก",
+                    "Attention seeking / เพิกเฉยต่อคำพูดของผู้ป่วยและเดินหนีเพื่อไม่ให้ความสนใจ"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง การยกย่องคนหนึ่งว่าดีเลิศ (Idealization) และเหยียบย่ำอีกคนว่าเลวร้าย (Devaluation) เพื่อหลอกล่อให้ได้สิ่งที่ต้องการ เป็นพฤติกรรมคลาสสิกของ Borderline เรียกว่า Splitting behavior (การมองโลกแยกส่วน ขาว-ดำ) การพยาบาลที่สำคัญที่สุดในการรับมือคือ การตั้งกฎระเบียบที่สม่ำเสมอ (Consistency) และการสื่อสารในทีมให้เป็นหนึ่งเดียว (Staff communication) เพื่อไม่ให้ผู้ป่วยปั่นหัวเจ้าหน้าที่ให้ทะเลาะกันเอง",
+                wrong_exp: "• ข้อ ก. ผิด การยอมให้ยืมโทรศัพท์คือการยอมตกเป็นเหยื่อของการปั่นหัว (Manipulation) และละเมิดกฎ<br>• ข้อ ค. ผิด ไม่ใช่ Projection และการไปเห็นด้วยกับผู้ป่วยจะทำลายความเป็นทีมเวิร์คของพยาบาล<br>• ข้อ ง. ผิด การเดินหนีอาจกระตุ้นความกลัวการถูกทอดทิ้ง (Fear of abandonment) ซึ่งเป็นปมหลักของ Borderline ทำให้ผู้ป่วยอาจกรีดข้อมือเรียกร้องความสนใจได้",
+                trick: "Borderline: \"ชอบชมคนนึง ด่าคนนึง (Splitting) กรีดข้อมือขู่ พยาบาลต้องรับมือด้วย -> กฎเหล็กที่เป๊ะๆ สม่ำเสมอทุกเวร!\"",
+                flip_trick: "หากโจทย์เปลี่ยนเป็นผู้ป่วย Borderline \"กรีดข้อมือตัวเองต่อหน้าพยาบาล\" เพื่อเรียกร้องความสนใจ การพยาบาลที่ถูกต้องคือ \"ทำแผลให้ด้วยท่าทีสงบ เป็นกลาง (Matter-of-fact)\" ไม่ดุด่า แต่ก็ไม่แสดงความสงสารหรือโอ๋มากเกินไป เพราะจะทำให้ผู้ป่วยเรียนรู้ว่าทำร้ายตัวเองแล้วจะได้ความสนใจ"
+            },
+            {
+                id: 30,
+                q: "ผู้ป่วยชายอายุ 30 ปี เข้ารับการรักษาด้วยภาวะซึมเศร้า และมีประวัติเป็น Voyeuristic Disorder (โรคถ้ำมอง) ขณะที่พยาบาลกำลังเดินตรวจหอผู้ป่วยในช่วงค่ำ พบผู้ป่วยกำลังแอบดูพยาบาลหญิงอีกคนเปลี่ยนเสื้อผ้าผ่านช่องลมห้องพักพยาบาล การกระทำอันดับแรกของพยาบาลที่เข้าไปพบเหตุการณ์คือข้อใด?",
+                choices: [
+                    "แจ้งเจ้าหน้าที่รักษาความปลอดภัยให้มาจับกุมผู้ป่วยส่งตำรวจทันที",
+                    "ทำเป็นไม่เห็นและแอบไปแจ้งพยาบาลหญิงคนนั้นให้ระวังตัวมากขึ้น เพื่อหลีกเลี่ยงการทำให้ผู้ป่วยอับอาย",
+                    "เข้าไปขัดจังหวะทันที นำผู้ป่วยออกจากบริเวณนั้น และบอกผู้ป่วยอย่างชัดเจนว่าพฤติกรรมนี้ละเมิดสิทธิผู้อื่นและไม่เป็นที่ยอมรับในหอผู้ป่วย",
+                    "เรียกผู้ป่วยมาซักประวัติและวิเคราะห์ถึงปมปัญหาในวัยเด็กที่ทำให้เกิดพฤติกรรมถ้ำมอง"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง สำหรับพฤติกรรมเบี่ยงเบนทางเพศหรือละเมิดสิทธิผู้อื่น (Paraphilic disorders) การพยาบาลอันดับแรกคือต้อง ยุติพฤติกรรมทันที (Intervene immediately) และทำ Limit setting โดยการบอกอย่างตรงไปตรงมา หนักแน่น แต่วางตัวเป็นกลาง (Firm, Objective, Non-judgmental) ว่าพฤติกรรมนี้ยอมรับไม่ได้",
+                wrong_exp: "• ข้อ ก. ผิด ในบริบทหอผู้ป่วยจิตเวช พยาบาลต้องจัดการตั้งขอบเขตพฤติกรรมก่อน ไม่ใช่ส่งตำรวจทันทีในฐานะ First action<br>• ข้อ ข. ผิด การเพิกเฉยเป็นการปล่อยให้การละเมิดสิทธิเกิดขึ้นอย่างต่อเนื่อง ไม่ปลอดภัยต่อบุคลากร<br>• ข้อ ง. ผิด ไม่ใช่เวลาที่เหมาะสมในการซักประวัติจิตวิเคราะห์ ต้องยุติพฤติกรรมที่กำลังเกิดก่อน",
+                trick: "โรคเบี่ยงเบนทางเพศ (โรคโชว์/โรคถ้ำมอง): \"เจอคาหนังคาเขา -> ขัดจังหวะทันที พาออกนอกพื้นที่ บอกเสียงเรียบๆ ว่าห้ามทำ (Limit setting)\"",
+                flip_trick: "หากโจทย์เป็นผู้ป่วยโรคชอบโชว์ (Exhibitionism) \"เปิดเสื้อโชว์อวัยวะเพศให้พยาบาลดู\" พยาบาลต้อง หน้านิ่งที่สุด ห้ามแสดงความตกใจ หวาดกลัว หรือเขินอาย (เพราะนั่นคือสิ่งที่ผู้ป่วยต้องการเห็น) และบอกเสียงเรียบว่า \"กรุณาใส่เสื้อผ้าให้เรียบร้อยค่ะ ที่นี่ไม่อนุญาตให้ทำแบบนี้”"
+            },
+            {
+                id: 31,
+                q: "ผู้ป่วยชายอายุ 75 ปี เข้ารับการรักษาด้วยภาวะติดเชื้อทางเดินปัสสาวะ (UTI) ในคืนที่ 2 ของการนอนโรงพยาบาล ผู้ป่วยมีอาการสับสนเฉียบพลัน (Acute confusion) กระสับกระส่าย พยายามถอดสายน้ำเกลือ และชี้ไปที่มุมห้องพร้อมตะโกนว่า \"งู! งูเต็มไปหมดเลย มาช่วยไล่ที!\" อาการของผู้ป่วยจะขึ้นๆ ลงๆ (Fluctuating) โดยตอนกลางวันจะดูปกติ การประเมินและการพยาบาลอันดับแรกที่เหมาะสมที่สุดคือข้อใด?",
+                choices: [
+                    "วินิจฉัยว่าผู้ป่วยเกิดภาวะสมองเสื่อม (Dementia) และแนะนำให้ญาติทำใจยอมรับ",
+                    "ประเมินหาสาเหตุทางกาย (เช่น ระดับออกซิเจน, อิเล็กโทรไลต์, การติดเชื้อ) และจัดให้อยู่ในห้องที่มีแสงสว่างเพียงพอ (Well-lit room)",
+                    "ผูกยึดผู้ป่วยทันที (Physical restraint) และปิดไฟในห้องให้มืดสนิทเพื่อให้ผู้ป่วยพักผ่อน",
+                    "แจ้งแพทย์เพื่อขอฉีดยา Haloperidol ขนาดสูงทันที เพื่อระงับอาการเห็นภาพหลอน"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง อาการสับสนเฉียบพลัน เห็นภาพหลอน (มักเป็น Visual hallucination) อาการขึ้นๆ ลงๆ (แย่ลงตอนกลางคืน - Sundowning) และเกิดร่วมกับความเจ็บป่วยทางกาย (ในที่นี้คือ UTI) คือลักษณะคลาสสิกของ ภาวะเพ้อ (Delirium) การพยาบาลอันดับแรกคือต้อง \"แก้ไขสาเหตุทางกาย\" และ \"จัดสิ่งแวดล้อมให้ปลอดภัย\" โดยต้องเปิดไฟให้สว่างพอสมควรเพื่อลดการแปลภาพผิด (Illusion) และช่วยลดความกลัว",
+                wrong_exp: "• ข้อ ก. ผิด Dementia (สมองเสื่อม) จะค่อยเป็นค่อยไป (Insidious onset) ไม่ใช่อาการเฉียบพลันแบบนี้<br>• ข้อ ค. ผิด การผูกยึดและปิดไฟมืดจะยิ่งทำให้ผู้ป่วย Delirium สับสน หวาดกลัว และดิ้นรนจนเกิดอันตราย<br>• ข้อ ง. ผิด การใช้ยา Antipsychotic ในผู้สูงอายุต้องใช้ด้วยความระมัดระวัง (Start low, go slow) ไม่ใช่การรักษาอันดับแรกหากยังไม่ได้จัดการสาเหตุทางกายและสิ่งแวดล้อม",
+                trick: "Delirium = \"ปุบปับ\" (เฉียบพลัน), สติขึ้นๆ ลงๆ, มีโรคทางกายนำมาก่อน (เช่น ติดเชื้อ, หลังผ่าตัด) -> รักษาหายได้! // Dementia = \"ค่อยเป็นค่อยไป\" (เรื้อรัง), สติสัมปชัญญะปกติแต่ความจำเสื่อม -> รักษาไม่หายขาด",
+                flip_trick: "หากโจทย์ระบุว่าสาเหตุของ Delirium คือ ICU Psychosis (เกิดจากการถูกจำกัดการเคลื่อนไหวและขาดสิ่งเร้าในห้อง ICU) การพยาบาลคือต้อง เพิ่มการรับรู้ เช่น จัดหานาฬิกา ปฏิทิน รูปครอบครัว และ \"ให้ผู้ป่วยใส่แว่นตาหรือเครื่องช่วยฟังของตนเอง\" เพื่อลดความสับสน"
+            },
+            {
+                id: 32,
+                q: "ผู้ป่วยหญิงอายุ 80 ปี วินิจฉัยเป็นโรคอัลไซเมอร์ระยะปานกลาง (Moderate Alzheimer's Disease) ผู้ป่วยกำลังเก็บเสื้อผ้าใส่กระเป๋าด้วยความกระวนกระวายและบอกพยาบาลว่า \"ฉันต้องรีบกลับบ้านไปทำกับข้าวให้สามี เดี๋ยวเขาเลิกงานมาจะหิว” (ข้อเท็จจริงคือสามีผู้ป่วยเสียชีวิตไปแล้ว 10 ปี) การตอบสนองของพยาบาลโดยใช้เทคนิคการบำบัดด้วยการยอมรับความรู้สึก (Validation therapy) ที่ถูกต้องที่สุดคือข้อใด?",
+                choices: [
+                    "\"คุณยายคะ สามีคุณยายเสียชีวิตไป 10 ปีแล้วนะคะ ตอนนี้คุณยายอยู่ที่โรงพยาบาลค่ะ\" (Present reality)",
+                    "\"คุณยายคงรักและเป็นห่วงคุณตามากเลยใช่ไหมคะ เล่าให้หนูฟังหน่อยได้ไหมคะว่าคุณตาชอบทานอาหารอะไร\"",
+                    "\"อย่าเพิ่งเก็บของเลยค่ะคุณยาย เราไปดูทีวีที่ห้องนั่งเล่นกันดีกว่านะคะ มีรายการโปรดคุณยายด้วย\" (Distraction)",
+                    "\"ถ้าคุณยายไม่หยุดเก็บของ หนูจะยึดกระเป๋านะคะ เพราะคุณยายยังกลับบ้านไม่ได้ค่ะ\""
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง เทคนิค Validation therapy ใช้ในผู้ป่วยสมองเสื่อมระยะปานกลางถึงรุนแรง โดยเน้นการ \"ยอมรับความรู้สึกที่ซ่อนอยู่เบื้องหลังคำพูด\" (ในที่นี้คือความรัก ความห่วงใย หน้าที่ภรรยา) มากกว่าการไปเถียงหาความจริง ซึ่งจะช่วยลดความกระวนกระวายได้ดีที่สุด",
+                wrong_exp: "• ข้อ ก. ผิด การบอกความจริง (Present reality / Reality orientation) ว่าสามีตายแล้ว จะทำให้ผู้ป่วยรู้สึกช็อกและเสียใจซ้ำๆ เหมือนเพิ่งรู้ข่าวเป็นครั้งแรก (Catastrophic reaction) ไม่ควรใช้ในสมองเสื่อมระยะกลาง-รุนแรง<br>• ข้อ ค. ผิด เป็นเทคนิคเบี่ยงเบนความสนใจ (Distraction) ซึ่งใช้ได้ผลในบางกรณี แต่ไม่ได้ตอบโจทย์เรื่อง Validation therapy ตามที่โจทย์ถาม<br>• ข้อ ง. ผิด เป็นการข่มขู่และใช้อำนาจ ซึ่งละเมิดสิทธิผู้ป่วย",
+                trick: "Dementia Communication: \"ระยะแรก -> ดึงกลับสู่ความจริง (Reality), ระยะหลัง -> ตามน้ำและเน้นความรู้สึก (Validation) ห้ามเถียง ห้ามบอกว่าคนตายไปแล้ว!\"",
+                flip_trick: "หากโจทย์เปลี่ยนเป็นสมองเสื่อม \"ระยะเริ่มต้น (Early stage)\" ที่แค่หลงลืมของเล็กน้อย จะไม่ใช้ Validation therapy แต่ให้ใช้ \"Reality orientation\" เช่น การใช้กระดาษโน้ตเตือนความจำ ป้ายบอกทาง ปฏิทินตัวใหญ่ๆ เพื่อดึงให้อยู่กับความจริง"
+            },
+            {
+                id: 33,
+                q: "ในการดูแลผู้ป่วยสมองเสื่อม (Dementia) ที่บ้าน พยาบาลควรให้คำแนะนำญาติในการปรับเปลี่ยนสภาพแวดล้อม (Environmental modification) เพื่อส่งเสริมความปลอดภัยและลดความสับสนของผู้ป่วยตามข้อใดจึงจะเหมาะสมที่สุด?",
+                choices: [
+                    "เปลี่ยนสีทาห้องนอนและจัดวางเฟอร์นิเจอร์ใหม่ทุกๆ 3 เดือน เพื่อกระตุ้นการทำงานของสมอง",
+                    "ใช้จานชามที่มีสีสันลวดลายซับซ้อน เพื่อกระตุ้นความอยากอาหาร",
+                    "ติดป้ายรูปภาพขนาดใหญ่ที่ประตูห้องน้ำ (เช่น รูปชักโครก) และใช้สีที่ตัดกัน (Contrast colors) ระหว่างพื้นกับผนังหรือขอบบันได",
+                    "ล็อกประตูห้องนอนผู้ป่วยจากด้านนอกในเวลากลางคืน เพื่อป้องกันปัญหาพฤติกรรมเดินเตะฝุ่น (Wandering)"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง ผู้ป่วยสมองเสื่อมมักมีปัญหาการกะระยะ (Visuospatial deficit) และสูญเสียความจำ การใช้ สีที่ตัดกันชัดเจน (Color contrast) ช่วยให้มองเห็นวัตถุหรือขอบบันไดได้ชัดขึ้น ป้องกันการหกล้ม และการใช้ รูปภาพ (Visual cues) สื่อความหมาย (เช่น รูปชักโครก) จะช่วยให้ผู้ป่วยจำตำแหน่งห้องน้ำได้ดีกว่าการใช้ตัวหนังสือ",
+                wrong_exp: "• ข้อ ก. ผิด ผู้ป่วยสมองเสื่อมต้องการความคุ้นเคย (Familiarity) การเปลี่ยนเฟอร์นิเจอร์จะยิ่งทำให้หลงทิศทางและเสี่ยงต่อการหกล้ม<br>• ข้อ ข. ผิด จานที่มีลวดลายซับซ้อนจะทำให้ผู้ป่วยสับสนแยกแยะอาหารกับลวดลายไม่ออก ควรใช้จานสีพื้น (Solid color) ที่ตัดกับสีอาหาร<br>• ข้อ ง. ผิด การล็อกขัง (False imprisonment/Restraint) เป็นอันตรายอย่างยิ่งในกรณีเกิดเหตุฉุกเฉิน เช่น ไฟไหม้ ควรใช้วิธีติดกระดิ่งเตือนที่ประตู หรือติดกลอนไว้ในตำแหน่งที่ผู้ป่วยมองไม่เห็น (สูง/ต่ำเกินระดับสายตา)",
+                trick: "จัดบ้านให้คนแก่สมองเสื่อม: \"ห้ามย้ายของบ่อย, ใช้ป้ายรูปภาพ, สีต้องตัดกันชัดเจน (จานสีเข้ม-ข้าวสีขาว), ซ่อนกลอนประตู\"",
+                flip_trick: "หากโจทย์ถามการจัดการผู้ป่วยสมองเสื่อมที่ชอบ \"เดินเตะฝุ่นตอนกลางคืน (Wandering)\" ห้ามผูกยึดเด็ดขาด! ให้แก้โดย จัดเตียงให้ต่ำสุด ปูเบาะรองกันกระแทกที่พื้นข้างเตียง ติดกระดิ่ง/เซนเซอร์ที่ประตู และให้ทำกิจกรรมช่วงกลางวันเยอะๆ จะได้หลับตอนกลางคืน"
+            },
+            {
+                id: 34,
+                q: "หญิงสาวอายุ 25 ปี เพิ่งถูกไล่ออกจากงานกะทันหัน มาพบพยาบาลด้วยอาการร้องไห้ฟูมฟาย นอนไม่หลับ วิตกกังวลอย่างหนัก และกล่าวว่า \"ฉันมืดแปดด้านไปหมด ไม่รู้จะทำยังไงกับชีวิตดี\" (Situational Crisis) เป้าหมายหลักและสำคัญที่สุดของการให้การพยาบาลในภาวะวิกฤต (Crisis intervention) คือข้อใด?",
+                choices: [
+                    "เพื่อปรับเปลี่ยนโครงสร้างบุคลิกภาพ (Personality restructuring) ของผู้ป่วยให้เข้มแข็งขึ้นในระยะยาว",
+                    "เพื่อให้ผู้ป่วยกลับไปสู่ระดับการทำหน้าที่เดิมก่อนเกิดภาวะวิกฤต (Pre-crisis level of functioning)",
+                    "เพื่อวิเคราะห์ปมขัดแย้งในจิตไร้สำนึก (Unconscious conflict) ในวัยเด็กที่ทำให้ผู้ป่วยอ่อนแอ",
+                    "เพื่อให้ผู้ป่วยยอมรับความผิดพลาดของตนเองและหางานใหม่ได้ภายใน 1 สัปดาห์"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง ตามทฤษฎีการพยาบาลภาวะวิกฤต (Crisis Intervention) เป้าหมายสูงสุดและเป็นหัวใจสำคัญคือ การช่วยพยุงให้ผู้ป่วยก้าวข้ามเหตุการณ์นั้นและ \"กลับไปใช้ชีวิตได้ตามปกติเหมือนช่วงก่อนเกิดวิกฤต (Return to pre-crisis level of functioning)\" หรือดีกว่าเดิม",
+                wrong_exp: "• ข้อ ก. และ ค. ผิด เป็นเป้าหมายของจิตบำบัดระยะยาว (Psychoanalysis/Psychotherapy) ไม่ใช่ Crisis intervention ซึ่งเป็นการรักษาแบบระยะสั้น (Short-term) ปกติกินเวลาเพียง 4-6 สัปดาห์<br>• ข้อ ง. ผิด เป็นเป้าหมายที่เฉพาะเจาะจงและกดดันเกินไป ไม่ใช่หลักการสากลของการพยาบาลภาวะวิกฤต",
+                trick: "Crisis Intervention: \"วิกฤตคือเรื่องชั่วคราว (อยู่ไม่เกิน 4-6 วีค) เป้าหมายคือแค่ 'ดึงกลับมาเก่งเท่าเดิม' (Pre-crisis level) ไม่เน้นขุดปมวัยเด็ก!\"",
+                flip_trick: "หากโจทย์ถามถึงวิกฤตประเภทอื่น เช่น \"วิกฤตภัยพิบัติ (Adventitious crisis)\" เช่น น้ำท่วม ไฟไหม้ แผ่นดินไหว เป้าหมายอันดับแรกสุดไม่ใช่เรื่องจิตใจ แต่ต้อง \"ประเมินและช่วยเหลือความปลอดภัยทางกายภาพ / จัดหาที่พัก อาหาร (ปัจจัย 4) ก่อนเสมอ\" ค่อยทำ Psychological First Aid"
+            },
+            {
+                id: 35,
+                q: "ผู้ป่วยหญิงอายุ 40 ปี เป็นโรคซึมเศร้า (Depression) บอกกับพยาบาลด้วยน้ำเสียงราบเรียบว่า \"ฉันทนทุกข์ทรมานมาพอแล้ว คืนนี้แหละฉันจะกินยานอนหลับที่แอบเก็บสะสมไว้ให้หมด\" การกระทำอันดับแรก (Top priority) ที่พยาบาลต้องปฏิบัติเพื่อป้องกันภาวะจิตเวชฉุกเฉินนี้คือข้อใด?",
+                choices: [
+                    "โน้มน้าวให้ผู้ป่วยเห็นคุณค่าของชีวิตและนึกถึงครอบครัวให้มากๆ",
+                    "บันทึกคำพูดของผู้ป่วยลงในแฟ้มประวัติ และนัดหมายนักจิตวิทยามาประเมินในวันรุ่งขึ้น",
+                    "ตรวจค้นสัมภาระของผู้ป่วยเพื่อริบยาและของมีคมทั้งหมดทันที พร้อมจัดให้อยู่ในสายตาตลอด 24 ชั่วโมง (1:1 Observation)",
+                    "ผูกยึดผู้ป่วยไว้บนเตียงทันทีเพื่อป้องกันการลุกไปกินยา และฉีดยาระงับประสาท"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง ผู้ป่วยมีการสื่อสารความตั้งใจ (Suicidal intent) และมีแผนการที่ชัดเจน (Clear plan: กินยานอนหลับที่สะสมไว้) ถือเป็น ภาวะฉุกเฉินที่มีความเสี่ยงต่อการฆ่าตัวตายระดับรุนแรง (Severe risk) กฎเหล็กข้อแรกคือ \"ความปลอดภัย (Safety)\" พยาบาลต้องริบอุปกรณ์อันตรายทันที และจัดทำ Suicide precaution (เฝ้าระวังตัวต่อตัว ไม่คลาดสายตาแม้กระทั่งตอนเข้าห้องน้ำ)",
+                wrong_exp: "• ข้อ ก. ผิด การพูดโน้มน้าว/สั่งสอน ในขณะที่ผู้ป่วยดิ่งสุดๆ มักไม่ได้ผลและไม่ได้ป้องกันอันตรายทางกายภาพ<br>• ข้อ ข. ผิด การรอประเมินวันรุ่งขึ้นถือว่าประมาทเลินเล่อ (Negligence) ผู้ป่วยอาจเสียชีวิตในคืนนี้<br>• ข้อ ง. ผิด การผูกยึดเป็นวิธีที่ล่วงล้ำเกินไป หากผู้ป่วยไม่ได้กำลังอาละวาดคลุ้มคลั่ง การเฝ้าระวัง (Observation) และเอาของอันตรายออก (Remove hazards) ก็เพียงพอในเบื้องต้น",
+                trick: "กันฆ่าตัวตาย: \"มีแผนชัดเจน = ค้นของ + เฝ้า 1:1 (ห้ามคลาดสายตาแม้ตอนเข้าห้องน้ำ!)\"",
+                flip_trick: "หากผู้ป่วยพูดเปรยๆ ว่า \"อยากหลับไปนานๆ ไม่อยากตื่นมาอีกเลย\" แต่ยังไม่มีแผนชัดเจน พยาบาลห้ามปล่อยผ่านหรือคิดไปเองว่าแค่บ่นเหนื่อย ต้อง \"ถามเจาะลึกตรงๆ (Direct question)\" ว่า \"ที่คุณบอกว่าไม่อยากตื่น คุณมีความคิดที่จะทำร้ายตัวเองหรือฆ่าตัวตายไหมคะ?\""
+            },
+            {
+                id: 36,
+                q: "เด็กชายอายุ 7 ปี ถูกมารดาพามาห้องฉุกเฉินด้วยอาการแขนขวาหัก มารดาให้ประวัติว่า \"น้องซนลื่นล้มตกบันไดเอง” แต่เมื่อพยาบาลตรวจร่างกายพบรอยช้ำและรอยแผลเป็นที่มีลักษณะคล้ายรอยไหม้จากบุหรี่กระจายตามแผ่นหลังและต้นขา ซึ่งรอยช้ำมีหลายระยะ (Different stages of healing) เด็กมีท่าทีหวาดกลัว ไม่กล้าสบตา และหลบหลังมารดาตลอดเวลา บทบาทที่สำคัญที่สุดของพยาบาลตามกฎหมายคุ้มครองเด็กคือข้อใด?",
+                choices: [
+                    "ซักค้านมารดาอย่างรุนแรงเพื่อเค้นหาความจริงว่าใครเป็นคนทำร้ายเด็ก",
+                    "ให้การรักษาพยาบาลทางกายจนหายดี แล้วจำหน่ายกลับบ้านตามปกติเพื่อรักษาสถาบันครอบครัว",
+                    "แยกเด็กออกมาซักประวัติเพียงลำพังด้วยการใช้คำถามนำ (Leading questions) เพื่อให้เด็กสารภาพ",
+                    "รายงานแพทย์และประสานทีมสหสาขาวิชาชีพ (เช่น นักสังคมสงเคราะห์, ศูนย์พึ่งได้ OSCC) เพื่อประเมินและคุ้มครองสวัสดิภาพเด็กทันที"
+                ],
+                ans: 4,
+                correct_exp: "ข้อ ง. ถูกต้อง รอยแผลบาดเจ็บที่ไม่สอดคล้องกับประวัติ (เช่น บอกว่าตกบันไดแต่มีรอยบุหรี่จี้ที่หลัง) และแผลมีหลายระยะเวลา (แปลว่าโดนทำร้ายมาเรื่อยๆ ไม่ใช่ครั้งเดียว) เป็น Red flag ของการทารุณกรรมเด็ก (Child abuse) ตามกฎหมาย พยาบาลมีหน้าที่ต้อง รายงาน (Mandatory reporting) ต่อทีมสหสาขาวิชาชีพ (ศูนย์พึ่งได้/OSCC) ทันทีที่สงสัย เพื่อให้ทีมเข้ามาแทรกแซงและปกป้องเด็ก",
+                wrong_exp: "• ข้อ ก. ผิด พยาบาลไม่ใช่ตำรวจ การไปเผชิญหน้ามารดาตรงๆ อาจทำให้มารดาพาเด็กหนีการรักษา และเด็กจะยิ่งตกอยู่ในอันตราย<br>• ข้อ ข. ผิด เป็นการละเลยหน้าที่ทางกฎหมายและจรรยาบรรณ<br>• ข้อ ค. ผิด การใช้คำถามนำ (Leading questions) จะทำให้คำให้การของเด็กปนเปื้อน (Contaminated) และเสียรูปคดี ควรปล่อยให้ผู้เชี่ยวชาญเฉพาะทางเป็นผู้สัมภาษณ์",
+                trick: "Child Abuse: \"แผลไม่ตรงกับประวัติ + แผลมีหลายสี(หลายระยะเวลา) = สงสัยโดนซ้อม -> หน้าที่พยาบาลคือ 'รายงานทีมศูนย์พึ่งได้ (OSCC) ทันที ห้ามซักไซ้ไล่เลียงเอง\"",
+                flip_trick: "หากโจทย์ซับซ้อนขึ้นโดยเด็กขอร้องว่า \"พี่พยาบาลอย่าบอกใครนะ หนูไม่อยากให้พ่อถูกจับ\" พยาบาลห้ามรับปากเด็ดขาด! ต้องตอบความจริงด้วยความนุ่มนวลว่า \"พี่รับปากไม่ได้นะคะ เพราะกฎหมายและหน้าที่ของพี่คือต้องปกป้องหนูให้ปลอดภัย\" แล้วรายงานทีม OSCC ทันที"
+            },
+            {
+                id: 37,
+                q: "หญิงอายุ 30 ปี มาที่คลินิกด้วยรอยฟกช้ำที่ใบหน้าและแขน สามีเดินประคองมาอย่างใกล้ชิดและเป็นผู้ตอบคำถามแทนผู้ป่วยทุกคำถาม โดยอธิบายว่าภรรยาเดินชนประตูเอง ผู้ป่วยนั่งก้มหน้า หลบสายตาพยาบาล และมีท่าทีหวาดผวาเมื่อสามีขยับตัว ข้อใดคือแนวทางการประเมินทางพยาบาลที่ปลอดภัยและเหมาะสมที่สุดสำหรับสถานการณ์นี้?",
+                choices: [
+                    "ถามผู้ป่วยตรงๆ ต่อหน้าสามีว่า \"คุณถูกสามีทำร้ายร่างกายมาใช่หรือไม่?\"",
+                    "หาวิธีแยกผู้ป่วยออกจากสามีอย่างแนบเนียน (เช่น อ้างว่าต้องพาไปเอ็กซเรย์หรือตรวจปัสสาวะ) เพื่อประเมินการถูกทำร้ายแบบส่วนตัว",
+                    "บันทึกข้อมูลตามที่สามีบอกทั้งหมด เพื่อหลีกเลี่ยงการเข้าไปแทรกแซงปัญหาครอบครัว",
+                    "แจ้งเจ้าหน้าที่ตำรวจให้เข้ามาจับกุมสามีทันที เพราะมีพฤติกรรมน่าสงสัย"
+                ],
+                ans: 2,
+                correct_exp: "ข้อ ข. ถูกต้อง ในกรณีความรุนแรงในครอบครัว (Domestic violence / Intimate partner violence) ผู้กระทำผิดมักจะควบคุมผู้ถูกกระทำอย่างใกล้ชิด (Controlling behavior) และผู้ป่วยจะไม่กล้าพูดความจริงเมื่ออยู่ต่อหน้าผู้กระทำ กฎความปลอดภัยคือ \"ต้องสัมภาษณ์ผู้ป่วยเพียงลำพัง (Interview alone in private)\" โดยใช้ข้ออ้างทางการแพทย์เพื่อแยกทั้งคู่ออกจากกัน",
+                wrong_exp: "• ข้อ ก. ผิด การถามต่อหน้าผู้ทำร้าย จะทำให้ผู้ป่วยตกอยู่ในอันตรายมากขึ้นเมื่อกลับบ้าน (Retaliation)<br>• ข้อ ค. ผิด ขัดต่อจรรยาบรรณวิชาชีพ พยาบาลต้องประเมินและช่วยเหลือเหยื่อ<br>• ข้อ ง. ผิด พยาบาลยังไม่มีหลักฐานแน่ชัด การเรียกตำรวจโดยพละการอาจขัดต่อความต้องการของผู้ป่วย (ผู้ใหญ่มีสิทธิในการตัดสินใจแจ้งความเอง) หน้าที่พยาบาลคือประเมิน ให้ความรู้เรื่องความปลอดภัย และเสนอทางเลือก (เช่น บ้านพักฉุกเฉิน)",
+                trick: "Domestic violence: \"ผัวตอบแทนเมียทุกอย่าง เมียก้มหน้าเงียบ -> พยาบาลต้อง 'แยกเมียมาคุยเดี่ยวในห้องน้ำ/ห้องตรวจ' เพื่อความปลอดภัย\"",
+                flip_trick: "หากโจทย์ระบุว่า ภรรยาที่ถูกทำร้ายบอกพยาบาลว่า \"ฉันตัดสินใจเด็ดขาดแล้ว วันนี้ฉันจะแอบเก็บของหนีจากเขา\" พยาบาลต้องตระหนักว่านี่คือ \"ช่วงเวลาที่เสี่ยงต่อการถูกฆ่าตายมากที่สุด\" สิ่งที่ต้องทำคือประสานงานและช่วยผู้ป่วยวาง Safety plan (แผนความปลอดภัย เช่น เตรียมเอกสารสำคัญ เงิน และติดต่อบ้านพักฉุกเฉิน)"
+            },
+            {
+                id: 38,
+                q: "ในหอผู้ป่วยจิตเวช ผู้ป่วยชายรายหนึ่งกำลังโกรธจัดเนื่องจากไม่ได้รับอนุญาตให้ใช้โทรศัพท์ ผู้ป่วยเดินกำหมัดแน่น เดินงุ่นง่านไปมา (Pacing) พูดจาเสียงดังสบถด่าทอเจ้าหน้าที่ และเริ่มเตะเก้าอี้ (Pre-assaultive stage) การกระทำของพยาบาลเพื่อระงับเหตุการณ์ (De-escalation technique) ข้อใดถูกต้องและปลอดภัยที่สุด?",
+                choices: [
+                    "เดินเข้าไปจับมือผู้ป่วยเบาๆ เพื่อแสดงความเห็นอกเห็นใจและให้ผู้ป่วยสงบลง",
+                    "ยืนจ้องหน้าผู้ป่วย กอดอก และออกคำสั่งเสียงแข็งว่า \"หยุดก้าวร้าวเดี๋ยวนี้ ไม่อย่างนั้นจะถูกจับมัด!\"",
+                    "รักษาระยะห่างอย่างน้อย 2 ช่วงแขน พูดด้วยน้ำเสียงสงบ นุ่มนวล และเสนอทางเลือกให้ผู้ป่วยเพื่อคลี่คลายสถานการณ์",
+                    "เรียกกำลังเสริมที่เป็นชายฉกรรจ์ 4 คน พุ่งเข้าชาร์จตัวผู้ป่วยทันทีเพื่อป้องกันการทำลายข้าวของเพิ่มเติม"
+                ],
+                ans: 3,
+                correct_exp: "ข้อ ค. ถูกต้อง เมื่อผู้ป่วยอยู่ในระยะก่อนลงมือ (Pre-assaultive stage) เทคนิค De-escalation ที่ดีที่สุดคือ การลดความขัดแย้งด้วยวาจา (Verbal de-escalation) โดยต้อง รักษาระยะห่างที่ปลอดภัย (Personal space / 2 arm's lengths), พูดจาสงบไม่ยั่วยุ (Calm tone), และ เสนอทางเลือก (Give choices) เช่น \"คุณอยากจะไปนั่งพักที่ห้องเงียบๆ หรืออยากจะคุยกับพยาบาลตรงนี้คะ\" เพื่อให้ผู้ป่วยรู้สึกว่าตนเองยังมีอำนาจควบคุมอยู่บ้าง",
+                wrong_exp: "• ข้อ ก. ผิด การเข้าไปสัมผัสตัว (Touch) คนที่กำลังโกรธจัด อาจถูกตีความว่าเป็นการทำร้ายและทำให้พยาบาลโดนชกได้<br>• ข้อ ข. ผิด ภาษากายแบบกอดอก จ้องหน้า ออกคำสั่งข่มขู่ เป็นการท้าทาย (Challenging) จะยิ่งกระตุ้นให้ผู้ป่วยพุ่งเข้ามาทำร้าย (Escalate)<br>• ข้อ ง. ผิด การใช้กำลัง (Takedown/Restraint) ควรเป็นทางเลือกสุดท้าย (Last resort) เมื่อคุยไม่รู้เรื่องและผู้ป่วยกำลังจะทำร้ายตนเองหรือผู้อื่นอย่างชัดเจน (Assaultive stage)",
+                trick: "ระงับเหตุคนคลุ้มคลั่ง: \"ห่าง 2 ช่วงแขน, มืออย่าล้วงกระเป๋า/อย่ากอดอก, เสียงนุ่มๆ, ให้ทางเลือก (จะกินยาเอง หรือจะฉีดดีคะ?)\"",
+                flip_trick: "หากเหตุการณ์ทะลุปรอท ผู้ป่วยกำลัง \"ทุบทำลายข้าวของ หรือพุ่งเข้าบีบคอพยาบาล (Assaultive stage)\" ห้ามมัวยืนคุยเจรจา (De-escalation ไม่ได้ผลแล้ว) ต้อง \"เรียกทีมกำลังเสริม (Show of force) อย่างน้อย 4-5 คน\" เพื่อเข้าควบคุมตัวและผูกยึดทันที (Physical restraint)"
+            },
+            {
+                id: 39,
+                q: "ผู้ป่วยโรคจิตเภท ได้รับยา Haloperidol มาแล้ว 2 สัปดาห์ วันนี้ผู้ป่วยมีอาการไข้สูงมาก (T 40.5 C) กล้ามเนื้อแข็งเกร็งรุนแรงคล้ายท่อตะกั่ว (Lead-pipe rigidity) ระดับความรู้สึกตัวลดลง (Altered mental status) เหงื่อแตกโชก ความดันโลหิตสวิงขึ้นลงไม่สม่ำเสมอ พยาบาลประเมินว่าผู้ป่วยน่าจะเกิดภาวะจิตเวชฉุกเฉินใด และควรให้การพยาบาลอันดับแรกอย่างไร?",
+                choices: [
+                    "Acute Dystonia / รายงานแพทย์ฉีดยา Benztropine เพื่อคลายกล้ามเนื้อ",
+                    "Serotonin Syndrome / หยุดยาทุกชนิด และจัดให้อยู่ในห้องเย็น",
+                    "Tardive Dyskinesia / ประเมินแบบประเมิน AIMS และรายงานแพทย์ลดยา",
+                    "Neuroleptic Malignant Syndrome (NMS) / งดยาต้านโรคจิตทันที รายงานแพทย์ด่วน เตรียมประคบเย็นและให้สารน้ำทางหลอดเลือดดำ"
+                ],
+                ans: 4,
+                correct_exp: "ข้อ ง. ถูกต้อง อาการ ไข้สูงปรี๊ด (Hyperpyrexia) + กล้ามเนื้อเกร็งทั้งตัว (Severe rigidity) + สติเปลี่ยน (Altered LOC) + สัญญาณชีพแกว่ง (Autonomic instability) เป็นกลุ่มอาการที่เป็นอันตรายถึงชีวิตที่เรียกว่า Neuroleptic Malignant Syndrome (NMS) ซึ่งเกิดจากแพ้ยาต้านโรคจิต การพยาบาลคือฉุกเฉินที่สุด ต้อง หยุดยา (Stop antipsychotic) ทันที! และรักษาแบบประคับประคอง (Supportive) คือ ลดไข้แรงๆ (Cooling blanket) ให้ IV fluid และอาจต้องให้ยาคลายกล้ามเนื้อ (Bromocriptine / Dantrolene)",
+                wrong_exp: "• ข้อ ก. ผิด Acute dystonia (EPS) จะมีแค่กล้ามเนื้อเกร็งบิด (เช่น คอเอียง ตาเหลือก) แต่ \"ไม่มีไข้สูงและไม่มีสติเปลี่ยน\"<br>• ข้อ ข. ผิด Serotonin syndrome อาการคล้ายกัน แต่อันนี้เกิดจากยาต้านเศร้า (Antidepressants) ไม่ใช่ยาต้านโรคจิต (Haloperidol)<br>• ข้อ ค. ผิด Tardive Dyskinesia คือขยับปาก เคี้ยวเอื้อง แลบลิ้น ไม่ใช่เกร็งที่อแบบมีไข้",
+                trick: "NMS (แพ้ยาจิตเวชรุนแรงสุดๆ): ให้ท่องคำว่า FARM -> Fever (ไข้สูงทะลุ 40), Autonomic (ชีพจรสวิง/เหงื่อแตก), Rigidity (เกร็งเป็นท่อตะกั่ว), Mental status (สับสน/โคม่า) -> เจอ 4 ตัวนี้ ให้ \"หยุดยา! ให้น้ำ! ลดไข้!\" ทันที ตายได้นะ!",
+                flip_trick: "สภาฯ ชอบหลอกอาการผลข้างเคียงยา ถ้าโจทย์มาเป็นผู้ป่วยกินยาต้านโรคจิตตัวใหม่ (เช่น Clozapine) แล้วมีอาการ \"ไข้สูง เจ็บคอมาก มีแผลในปาก\" อันนี้ไม่ใช่ NMS และไม่ใช่ EPS แต่เป็นภาวะ \"เม็ดเลือดขาวต่ำ (Agranulocytosis)\" การพยาบาลคือต้อง หยุดยา Clozapine ทันที และเจาะเลือดดู CBC ด่วน!"
+            },
+            {
+                id: 40,
+                q: "ผู้ป่วยหญิงอายุ 60 ปี รับประทานยาต้านโรคจิตกลุ่มเก่า (Typical antipsychotics) มานานกว่า 10 ปี ปัจจุบันพยาบาลสังเกตพบว่าผู้ป่วยมีพฤติกรรมทำปากจู๋ แลบลิ้นเลียริมฝีปากซ้ำๆ ขยับกรามคล้ายคนเคี้ยวหมากอยู่ตลอดเวลา และบางครั้งมีการกระตุกของนิ้วมือ พยาบาลควรประเมินภาวะนี้ว่าคืออะไร และมีแนวทางการพยาบาลที่เหมาะสมที่สุดคือข้อใด?",
+                choices: [
+                    "ภาวะ Tardive Dyskinesia (TD) / ใช้แบบประเมิน AIMS สังเกตอาการ และรายงานแพทย์เพื่อพิจารณาเปลี่ยนเป็นยาต้านโรคจิตกลุ่มใหม่ (Atypical)",
+                    "ภาวะ Akathisia / กระตุ้นให้ผู้ป่วยเดินลุกนั่งเพื่อลดความอึดอัด และให้ยา Propranolol",
+                    "ภาวะ Pseudoparkinsonism / อธิบายให้ผู้ป่วยคลายกังวลว่าเป็นอาการปกติ และรายงานแพทย์ให้ยา Trihexyphenidyl",
+                    "ภาวะ Acute Dystonia / รีบรายงานแพทย์เพื่อฉีดยาแก้แพ้ Diphenhydramine ทันที"
+                ],
+                ans: 1,
+                correct_exp: "ข้อ ก. ถูกต้อง อาการขยับปาก แลบลิ้น เคี้ยวเอื้อง (Lip-smacking, tongue protrusion, chewing motion) ที่มักเกิดในคนที่กินยาต้านโรคจิตมานานหลายปี (Long-term use) เรียกว่า Tardive Dyskinesia (TD) เป็นผลข้างเคียงที่อันตรายเพราะ \"มักจะรักษาไม่หายขาด (Irreversible)\" พยาบาลต้องใช้เครื่องมือประเมินความรุนแรงที่เรียกว่า AIMS (Abnormal Involuntary Movement Scale) และรายงานแพทย์ การรักษาที่ดีที่สุดคือ \"ป้องกัน\" หรือเปลี่ยนไปใช้ยากลุ่ม Atypical (เช่น Clozapine) ซึ่งมีผลข้างเคียงนี้น้อยกว่า",
+                wrong_exp: "• ข้อ ข. ผิด Akathisia คือความรู้สึกกระสับกระส่าย นิ่งไม่ได้ ต้องย่ำเท้าไปมาตลอดเวลา (Motor restlessness)<br>• ข้อ ค. ผิด Pseudoparkinsonism คืออาการสั่น (Tremor), เดินลากขา (Shuffling gait), หน้าตาย (Mask-like face)<br>• ข้อ ง. ผิด Acute Dystonia คือกล้ามเนื้อเกร็งบิด คอเอียง ตาเหลือก ซึ่งเกิดรวดเร็วในช่วงวันแรกๆ ที่ได้ยา",
+                trick: "Tardive Dyskinesia (TD): \"Tar = ช้า (เกิดหลังกินยามานานๆ), อาการ = เคี้ยวปาก แลบลิ้น ขยับยึกยือ, การพยาบาล = ประเมิน AIMS (เอมส์) ทันที!\"",
+                flip_trick: "จำไว้ว่า TD \"ห้าม\" รักษาด้วยยาแก้อาการสั่น (Antiparkinson drugs เช่น Artane/Benzhexol) เพราะจะทำให้อาการ TD ยิ่งแย่ลงหนักกว่าเดิม!"
+            }
+        ];
+
+        let questions = [];
+        let currentIndex = 0;
+        let answeredState = [];
+        let timerInterval = null;
+        let totalSeconds = 0;
+        let isReviewMode = false;
+
+        function startQuiz() {
+            questions = [...allQuestions].sort(() => Math.random() - 0.5);
+            answeredState = new Array(questions.length).fill(null);
+            isReviewMode = false;
+            
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            document.getElementById('question-mode-title').innerText = "คำถาม";
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => { totalSeconds++; updateTimerDisplay(); }, 1000);
+            
+            currentIndex = 0;
+            updateJumpSelect();
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = min + ":" + sec;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.q;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            const prefixes = ['ก.', 'ข.', 'ค.', 'ง.'];
+            q.choices.forEach((cText, i) => {
+                const choiceId = i + 1;
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-2xl p-4 text-left group relative shadow-sm hover:border-indigo-400 flex items-start gap-3 transition-all active:scale-[0.98]';
+                
+                const isCorrect = (q.ans === choiceId);
+                
+                if (isReviewMode) {
+                    btn.disabled = true;
+                    if (isCorrect) {
+                        btn.classList.add('correct');
+                    } else if (choiceId === userAns) {
+                        btn.classList.add('wrong');
+                    } else {
+                        btn.classList.add('opacity-50');
+                    }
+                    
+                    let markClass = isCorrect ? 'correct-mark' : (userAns === choiceId ? 'wrong-mark' : '');
+                    btn.innerHTML = '<div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ' + markClass + '">' + prefixes[i] + '</div>' +
+                                    '<span class="text-slate-700 text-[15px] font-medium mt-1 leading-snug">' + cText + '</span>';
+                } else {
+                    // โหมดทำข้อสอบปกติ
+                    if (userAns === choiceId) {
+                        btn.classList.add('selected-choice');
+                    }
+                    btn.onclick = () => { answeredState[index] = choiceId; renderQuestion(index); };
+                    
+                    let markClass = userAns === choiceId ? 'selected-choice-mark' : '';
+                    btn.innerHTML = '<div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ' + markClass + '">' + prefixes[i] + '</div>' +
+                                    '<span class="text-slate-700 text-[15px] font-medium mt-1 leading-snug">' + cText + '</span>';
+                }
+                
+                container.appendChild(btn);
+            });
+
+            // แสดงหน้าเฉลยเมื่ออยู่ในโหมดตรวจคำตอบ (Review Mode) ซึ่งมีครบ 4 ส่วน
+            if (isReviewMode) {
+                expBox.classList.remove('hidden');
+                
+                let expHtml = '<div class="space-y-4">' +
+                              '<div class="bg-indigo-50/80 p-4 rounded-xl border border-indigo-200 mb-2">' +
+                              '<span class="font-bold text-indigo-800 text-base">เฉลย: ' + prefixes[q.ans-1] + ' ' + q.choices[q.ans-1] + '</span>' +
+                              '</div>';
+
+                if (q.correct_exp) {
+                    expHtml += '<div class="bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200">' +
+                               '<div class="font-bold text-emerald-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> เหตุผลที่ถูกต้อง' +
+                               '</div>' +
+                               '<p class="text-slate-700 ml-5.5 leading-relaxed text-[14.5px]">' + q.correct_exp + '</p>' +
+                               '</div>';
+                }
+
+                if (q.wrong_exp) {
+                    expHtml += '<div class="bg-red-50/80 p-3.5 rounded-xl border border-red-200">' +
+                               '<div class="font-bold text-red-600 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> เหตุผลข้ออื่นที่ไม่ถูกต้อง' +
+                               '</div>' +
+                               '<p class="text-slate-700 ml-5.5 leading-relaxed text-[14.5px]">' + q.wrong_exp + '</p>' +
+                               '</div>';
+                }
+
+                if (q.trick) {
+                    expHtml += '<div class="bg-amber-50/80 p-3.5 rounded-xl border border-amber-200 shadow-sm">' +
+                               '<div class="font-bold text-amber-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> 💡 ทริคจำ' +
+                               '</div>' +
+                               '<p class="text-slate-800 ml-5.5 font-semibold text-[14.5px] leading-relaxed">' + q.trick + '</p>' +
+                               '</div>';
+                }
+
+                if (q.flip_trick) {
+                    expHtml += '<div class="bg-purple-50/80 p-3.5 rounded-xl border border-purple-200 shadow-sm">' +
+                               '<div class="font-bold text-purple-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> 🔄 ทริคจำหากโจทย์พลิกแพลง' +
+                               '</div>' +
+                               '<p class="text-slate-800 ml-5.5 font-semibold text-[14.5px] leading-relaxed">' + q.flip_trick + '</p>' +
+                               '</div>';
+                }
+
+                expHtml += '</div>';
+                document.getElementById('explanation-content').innerHTML = expHtml;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            if (index === questions.length - 1) {
+                if(isReviewMode) {
+                    nextText.innerText = "สรุปผล";
+                    nextBtn.onclick = () => {
+                        document.getElementById('question-view').classList.add('hidden');
+                        document.getElementById('result-screen').classList.remove('hidden');
+                    };
+                    nextBtn.className = "px-4 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 shadow-md flex items-center justify-center gap-2";
+                } else {
+                    nextText.innerText = "ส่งข้อสอบ";
+                    nextBtn.onclick = finishQuiz;
+                    nextBtn.className = "px-4 py-3 rounded-xl bg-orange-500 text-white font-bold hover:bg-orange-600 shadow-md flex items-center justify-center gap-2";
+                }
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 shadow-md flex items-center justify-center gap-2";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            const unanswered = answeredState.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if(!confirm("คุณยังไม่ได้ตอบคำถามอีก " + unanswered + " ข้อ ยืนยันที่จะส่งข้อสอบหรือไม่?")) return;
+            }
+
+            clearInterval(timerInterval);
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].ans) score++; });
+            
+            const percent = Math.round((score / questions.length) * 100);
+            
+            document.getElementById('result-score').innerText = score + " / " + questions.length;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = percent + "%";
+
+            const resultImg = document.getElementById('result-image');
+            const resultTitle = document.getElementById('result-title');
+            
+            if (percent >= 60) {
+                resultImg.src = "https://lh3.googleusercontent.com/pw/AP1GczPLGnh70tcB9zQnFe8i3oi8EtgYdBZX-5hMHKcPAZ_l_1S4cj0Nn3dKiqIV9iP-yeOzQbjlNN4wXlf2xf8GWTcWnrvCzQbLsyGNjTcikYW5BbOUHuiFsMvjL2q0i2_i5og9CylvBeCNFm9IyvNrqwsPhg=w628-h768-s-no-gm?authuser=0";
+                resultTitle.innerText = "ยินดีด้วย! คุณสอบผ่าน";
+                resultTitle.className = "text-2xl font-bold text-emerald-600 tracking-tight text-center";
+            } else {
+                resultImg.src = "https://lh3.googleusercontent.com/pw/AP1GczNpQOH5YWD9gm-eMDWYH8msCzYqz-R3x-s5UGikgHX25MBmzjkzoilkRN7U-35UPX2aIZCUIasWoSTaOxSEUBKaAn9n5pzezFVZnnIjRLIfuI57__YsoHpKTR8oofpoDa2HAU225AzncggyKdvZwfit3Q=w923-h768-s-no-gm?authuser=0";
+                resultTitle.innerText = "พยายามใหม่อีกนิดนะ!";
+                resultTitle.className = "text-2xl font-bold text-orange-500 tracking-tight text-center";
+            }
+        }
+
+        function viewReview() {
+            isReviewMode = true;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            document.getElementById('question-mode-title').innerText = "ตรวจสอบคำตอบและคำอธิบาย";
+            currentIndex = 0; 
+            updateJumpSelect();
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function updateJumpSelect() {
+            const select = document.getElementById('jump-select');
+            select.innerHTML = '<option value="">-- ข้ามไปยังข้อ --</option>';
+            questions.forEach((q, i) => {
+                const opt = document.createElement('option');
+                opt.value = i;
+                let status = "";
+                if(isReviewMode) {
+                    status = answeredState[i] === q.ans ? "✅ " : "❌ ";
+                } else {
+                    status = answeredState[i] !== null ? "✓ " : "⏳ ";
+                }
+                opt.innerText = status + "ข้อ " + (i+1) + ": " + q.q.substring(0, 30) + "...";
+                select.appendChild(opt);
+            });
+        }
+
+        document.getElementById('display-total-q').innerText = "จำนวน " + allQuestions.length + " ข้อ";
+        document.getElementById('total-q').innerText = allQuestions.length;
+    </script>
+</body>
+</html>
